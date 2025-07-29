@@ -1,54 +1,36 @@
 package main
 
 import (
-	"fmt"
 	"os"
+
+	"go-reloaded/cmd/validation"
+	"go-reloaded/pkg/error_"
+	"go-reloaded/pkg/file"
 )
 
-func checkErr(err error) {
-	if err != nil {
-		panic(err.Error())
-	}
-}
-
-// func checkFilePath(str string) {
-// 	if
-// }
-
 func main() {
+	isOnlyTwoUserArgs := validation.IsOnlyTwoUserArgs()
+
 	inputPath := os.Args[1]
 	outputPath := os.Args[2]
 
-	inputInfo, err := os.Stat(inputPath)
-	check(err)
+	inputInfo, e := os.Stat(inputPath)
+	error_.Check(e)
+	isInputPath := validation.IsInputPath(inputInfo)
 
-	outputInfo, err := os.Stat(outputPath)
-	check(err)
+	outputInfo, e := os.Stat(outputPath)
+	error_.Check(e)
+	isOutputPath := validation.IsOutputPath(outputInfo)
 
-	if len(os.Args) != 3 {
-		fmt.Println("Args must be input & output filepaths")
-	}
-
-	if !inputInfo.Mode().IsRegular() {
-		fmt.Println("1st arg (input) must be a file")
-	}
-
-	if !outputInfo.Mode().IsRegular() {
-		fmt.Println("2nd arg (output) must be a file")
-	}
-
-	file, openingErr := os.Open(inputPath)
-	if openingErr != nil {
-		panic("Error while opening file")
-	}
-
-	defer file.Close()
-
-	buff := make([]byte, 1024)
-	toRead, err := file.Read(buff)
-	if err != nil {
+	if !isOnlyTwoUserArgs || !isInputPath || !isOutputPath {
+		os.Exit(1)
 		return
 	}
 
-	fmt.Print(string(buff[:toRead]))
+	reader := file.CreateReader(inputPath)
+
+	for text := reader.Next(); text != ""; text = reader.Next() {
+	}
+
+	reader.File.Close()
 }
