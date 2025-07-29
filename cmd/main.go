@@ -1,36 +1,42 @@
 package main
 
 import (
+	"fmt"
 	"os"
 
-	"go-reloaded/cmd/validation"
+	"go-reloaded/cmd/lexis"
 	"go-reloaded/pkg/error_"
 	"go-reloaded/pkg/file"
 )
 
 func main() {
-	isOnlyTwoUserArgs := validation.IsOnlyTwoUserArgs()
-
 	inputPath := os.Args[1]
 	outputPath := os.Args[2]
 
-	inputInfo, e := os.Stat(inputPath)
-	error_.Check(e)
-	isInputPath := validation.IsInputPath(inputInfo)
+	_, inputErr := os.Stat(inputPath)
+	error_.Print(inputErr)
 
-	outputInfo, e := os.Stat(outputPath)
-	error_.Check(e)
-	isOutputPath := validation.IsOutputPath(outputInfo)
+	_, outputErr := os.Stat(outputPath)
+	error_.Print(outputErr)
 
-	if !isOnlyTwoUserArgs || !isInputPath || !isOutputPath {
+	if len(os.Args) != 3 {
+		fmt.Println("Args must be input & output filepaths")
+	}
+
+	if inputErr != nil || outputErr != nil || len(os.Args) != 3 {
 		os.Exit(1)
 		return
 	}
 
-	reader := file.CreateReader(inputPath)
+	input, e := os.Open(inputPath)
+	error_.Check(e)
+
+	reader := file.CreateReader(input)
+	lexer := lexis.CreateLexer()
 
 	for text := reader.Next(); text != ""; text = reader.Next() {
+		lexer.Add(text)
 	}
 
-	reader.File.Close()
+	fmt.Print(lexer.Lexemes)
 }
