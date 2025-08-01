@@ -8,7 +8,6 @@ import (
 func makeModifier(content string) *Modifier {
 	expected := []string{LPAREN}
 	mod := &Modifier{}
-	indexModifierKind := 0
 
 	for _, r := range []rune(content) {
 		if slices.Contains(expected, LPAREN) && r == '(' {
@@ -16,21 +15,24 @@ func makeModifier(content string) *Modifier {
 		} else if slices.Contains(expected, MOD) && r != ')' {
 			mod.Kind += string(r)
 			expected = []string{MOD, COMMA, RPAREN}
-		} else if slices.Contains(expected, RPAREN) && r == ')' && isValidKind(*mod) {
+		} else if slices.Contains(expected, RPAREN) && !slices.Contains(expected, DIGIT) && r == ')' && isValidKind(*mod) {
 			mod.ToTurn = 1
-			return mod
+			expected = []string{}
+			// } else if slices.Contains(expected, RPAREN) && slices.Contains(expected, DIGIT) && mod.ToTurn != 0 && r == ')' && isValidKind(*mod) {
+			// 	return mod
 		} else if slices.Contains(expected, COMMA) && r == ',' && isValidKind(*mod) {
 			expected = []string{SPACE}
-		} else if slices.Contains(expected, SPACE) && r == ' ' {
+		} else if slices.Contains(expected, SPACE) && r == ' ' && isValidKind(*mod) {
 			expected = []string{DIGIT}
-		} else if slices.Contains(expected, DIGIT) && unicode.IsDigit(r) {
+		} else if slices.Contains(expected, DIGIT) && unicode.IsDigit(r) && isValidKind(*mod) {
+			mod.ToTurn *= 10 + int(r-'0')
 			expected = []string{DIGIT, RPAREN}
 		} else {
 			return nil
 		}
 	}
 
-	return nil
+	return mod
 }
 
 func isValidKind(mod Modifier) bool {
