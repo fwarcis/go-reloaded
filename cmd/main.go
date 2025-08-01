@@ -31,8 +31,8 @@ func main() {
 	input, e := os.Open(inputPath)
 	error_.Check(e)
 
-	reader := file.CreateReader(input)
-	lexer := lexis.CreateLexer()
+	reader := file.NewLineReader(input)
+	lexer := lexis.Lexer{}
 
 	for text := reader.Next(); text != ""; text = reader.Next() {
 		lexer.Add(text)
