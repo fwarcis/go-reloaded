@@ -28,34 +28,34 @@ func (l *Lexer) Add(text string) {
 	// 	}
 	// }
 
-	expected := []string{WORD, LPAREN}
+	expected := []string{ANY, SPACE, LPAREN} // for word
 	indExpectedCmdRune := 0
 
 	for i, r := range runes {
 		if slices.Contains(expected, LPAREN) && r == '(' {
 			lexeme.Content += LPAREN
-			expected = []string{WORD, CAP}
+			expected = []string{ANY, SPACE, CAP}
 		} else if slices.Contains(expected, CAP) && r == rune(CAP[indExpectedCmdRune]) && indExpectedCmdRune < len(CAP)-1 {
 			indExpectedCmdRune++
 		} else if slices.Contains(expected, CAP) && r == rune(CAP[indExpectedCmdRune]) && indExpectedCmdRune == len(CAP)-1 {
 			lexeme.Content += CAP
-			expected = []string{WORD, COMMA, RPAREN}
+			expected = []string{ANY, SPACE, COMMA, RPAREN}
 		} else if slices.Contains(expected, RPAREN) && r == ')' {
 			lexeme.Content += RPAREN
 			l.Lexemes = append(l.Lexemes, lexeme)
 			lexeme = Lexeme{Content: ""}
-			expected = []string{WORD, LPAREN}
+			expected = []string{ANY, SPACE, LPAREN}
 			indExpectedCmdRune = 0
 		} else if slices.Contains(expected, COMMA) && r == ',' {
 			lexeme.Content += COMMA
-			expected = []string{SPACE}
+			expected = []string{ANY, SPACE}
 		} else if slices.Contains(expected, SPACE) && r == ' ' {
 			lexeme.Content += SPACE
 			expected = []string{DIGIT}
-		} else if slices.Contains(expected, WORD) && isSeparator(r) || i == len(runes)-1 {
+		} else if (slices.Contains(expected, ANY) || slices.Contains(expected, DIGIT)) && isSeparator(r) || i == len(runes)-1 {
 			l.Lexemes = append(l.Lexemes, lexeme)
 			lexeme = Lexeme{Content: ""}
-			expected = []string{WORD, LPAREN}
+			expected = []string{ANY, LPAREN}
 			indExpectedCmdRune = 0
 		} else if slices.Contains(expected, DIGIT) && unicode.IsDigit(r) {
 			lexeme.Content += string(r)
@@ -82,7 +82,7 @@ const (
 	RPAREN = ")"
 	COMMA  = ","
 	SPACE  = " "
-	WORD   = ""
+	ANY    = ""
 )
 
 const (
