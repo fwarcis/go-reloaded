@@ -9,13 +9,13 @@ func makeModifier(content string) *Modifier {
 	expected := []string{LPAREN}
 	mod := &Modifier{}
 
-	for _, r := range []rune(content) {
+	for _, r := range content {
 		if slices.Contains(expected, LPAREN) && r == '(' {
 			expected = []string{MOD}
 		} else if slices.Contains(expected, MOD) && r != ')' {
 			mod.Kind += string(r)
 			expected = []string{MOD, COMMA, RPAREN}
-		} else if slices.Contains(expected, RPAREN) && !slices.Contains(expected, DIGIT) && r == ')' && isValidKind(*mod) {
+		} else if slices.Contains(expected, RPAREN) && r == ')' && isValidKind(*mod) {
 			mod.ToTurn = 1
 			expected = []string{}
 			// } else if slices.Contains(expected, RPAREN) && slices.Contains(expected, DIGIT) && mod.ToTurn != 0 && r == ')' && isValidKind(*mod) {
@@ -34,6 +34,10 @@ func makeModifier(content string) *Modifier {
 
 	return mod
 }
+
+// func makeModifier(content string) *Modifier {
+
+// }
 
 func isValidKind(mod Modifier) bool {
 	return slices.Contains(KINDS, mod.Kind)

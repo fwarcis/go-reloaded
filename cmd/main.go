@@ -38,5 +38,7 @@ func main() {
 		lexer.Add(text)
 	}
 
-	fmt.Print(lexer.Lexemes)
+	for _, l := range lexer.Lexemes.Elements {
+		fmt.Println(l.Content, l.Modifier)
+	}
 }

@@ -11,11 +11,15 @@ func (lxr *Lexer) Add(text string) {
 		curLexeme := &rawLexemes.Elements[i]
 		nextLexeme := &rawLexemes.Elements[i+1]
 
-		mod := makeModifier(curLexeme.Content + " " + nextLexeme.Content)
+		// println(curLexeme.Content + " " + nextLexeme.Content)
 
-		if mod != nil {
-			*curLexeme = Lexeme{Modifier: mod}
+		if modWithNumber := makeModifier(curLexeme.Content + " " + nextLexeme.Content); modWithNumber != nil {
+			*curLexeme = Lexeme{Modifier: *modWithNumber}
 			*nextLexeme = Lexeme{}
+		} else if simpleMod := makeModifier(curLexeme.Content); simpleMod != nil {
+			*curLexeme = Lexeme{Modifier: *simpleMod}
+		} else if simpleMod := makeModifier(nextLexeme.Content); simpleMod != nil {
+			*curLexeme = Lexeme{Modifier: *simpleMod}
 		}
 	}
 
