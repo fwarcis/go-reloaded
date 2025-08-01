@@ -28,52 +28,61 @@ func (l *Lexer) Add(text string) {
 	// 	}
 	// }
 
-	expected := []string{LPAREN, NOT_CMD}
+	expected := []string{WORD, LPAREN}
 	indExpectedCmdRune := 0
 
-	for _, r := range runes {
+	for i, r := range runes {
 		if slices.Contains(expected, LPAREN) && r == '(' {
 			lexeme.Content += LPAREN
-			expected = []string{CAP}
+			expected = []string{WORD, CAP}
 		} else if slices.Contains(expected, CAP) && r == rune(CAP[indExpectedCmdRune]) && indExpectedCmdRune < len(CAP)-1 {
 			indExpectedCmdRune++
 		} else if slices.Contains(expected, CAP) && r == rune(CAP[indExpectedCmdRune]) && indExpectedCmdRune == len(CAP)-1 {
 			lexeme.Content += CAP
-			expected = []string{COMMA, RPAREN}
+			expected = []string{WORD, COMMA, RPAREN}
 		} else if slices.Contains(expected, RPAREN) && r == ')' {
 			lexeme.Content += RPAREN
 			l.Lexemes = append(l.Lexemes, lexeme)
-			return
+			lexeme = Lexeme{Content: ""}
+			expected = []string{WORD, LPAREN}
+			indExpectedCmdRune = 0
 		} else if slices.Contains(expected, COMMA) && r == ',' {
 			lexeme.Content += COMMA
 			expected = []string{SPACE}
 		} else if slices.Contains(expected, SPACE) && r == ' ' {
 			lexeme.Content += SPACE
 			expected = []string{DIGIT}
-		} else if slices.Contains(expected, NOT_CMD) && r == ' ' {
-			lexeme.Content += SPACE
-			expected = []string{DIGIT}
+		} else if slices.Contains(expected, WORD) && isSeparator(r) || i == len(runes)-1 {
+			l.Lexemes = append(l.Lexemes, lexeme)
+			lexeme = Lexeme{Content: ""}
+			expected = []string{WORD, LPAREN}
+			indExpectedCmdRune = 0
 		} else if slices.Contains(expected, DIGIT) && unicode.IsDigit(r) {
 			lexeme.Content += string(r)
 			expected = []string{DIGIT, RPAREN}
-		} else {
-			return
 		}
+		// } else {
+		// 	return
+		// }
 	}
 
-	if []rune(lexeme.Content)[len([]rune(lexeme.Content))-1] != ')' {
-		return
-	}
+	// if []rune(lexeme.Content)[len([]rune(lexeme.Content))-1] != ')' {
+	// 	return
+	// }
 
 	l.Lexemes = append(l.Lexemes, lexeme)
 }
 
+func isSeparator(r rune) bool {
+	return r == ' ' || r == '\n'
+}
+
 const (
-	LPAREN  = "("
-	RPAREN  = ")"
-	COMMA   = ","
-	SPACE   = " "
-	NOT_CMD = ""
+	LPAREN = "("
+	RPAREN = ")"
+	COMMA  = ","
+	SPACE  = " "
+	WORD   = ""
 )
 
 const (
