@@ -1,6 +1,7 @@
 package lexis
 
 type Lexeme struct {
-	Content string
-	// Parts   []string
+	Position int
+	Content  string
+	Modifier *Modifier
 }
