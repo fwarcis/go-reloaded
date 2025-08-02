@@ -35,10 +35,6 @@ func makeModifier(content string) *Modifier {
 	return mod
 }
 
-// func makeModifier(content string) *Modifier {
-
-// }
-
 func isValidKind(mod Modifier) bool {
 	return slices.Contains(KINDS, mod.Kind)
 }
