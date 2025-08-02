@@ -1,7 +1,5 @@
 package lexis
 
-import "fmt"
-
 type Lexer struct {
 	Lexemes Lexemes
 }
@@ -9,14 +7,13 @@ type Lexer struct {
 func (lxr *Lexer) Add(text string) {
 	rawLexemes := separateBySpaceOrEOL(text)
 
-	fmt.Println(rawLexemes)
-
 	for i := 0; i < len(rawLexemes.Elements)-1; i++ {
 		curLexeme := &rawLexemes.Elements[i]
 		nextLexeme := &rawLexemes.Elements[i+1]
+		modLexemeContent := curLexeme.Content + " " + nextLexeme.Content
 
-		if modWithNumber := makeModifier(curLexeme.Content + " " + nextLexeme.Content); modWithNumber != nil {
-			curLexeme.Content += nextLexeme.Content
+		if modWithNumber := makeModifier(modLexemeContent); modWithNumber != nil {
+			curLexeme.Content = modLexemeContent
 			curLexeme.Modifier = modWithNumber
 			*nextLexeme = Lexeme{}
 		} else if simpleModOfCur := makeModifier(curLexeme.Content); simpleModOfCur != nil {
