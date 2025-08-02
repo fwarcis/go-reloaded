@@ -23,7 +23,5 @@ func (lxr *Lexer) Add(text string) {
 		}
 	}
 
-	for _, l := range rawLexemes.Elements {
-		lxr.Lexemes.Append(l)
-	}
+	lxr.Lexemes.Append(rawLexemes.Elements...)
 }

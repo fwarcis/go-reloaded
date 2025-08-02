@@ -3,23 +3,23 @@ package lexis
 import "go-reloaded/pkg/strings_"
 
 const (
-	LPAREN = "("
-	RPAREN = ")"
-	COMMA  = ","
-	SPACE  = " "
+	_LPAREN = "("
+	_RPAREN = ")"
+	_COMMA  = ","
+	_SPACE  = " "
 )
 
 const (
-	MOD   = "MOD"
-	DIGIT = "INT"
+	_MOD   = "MOD"
+	_DIGIT = "INT"
 )
 
 const (
-	HEX = "hex"
-	BIN = "bin"
-	UP  = "up"
-	LOW = "low"
-	CAP = "cap"
+	_HEX = "hex"
+	_BIN = "bin"
+	_UP  = "up"
+	_LOW = "low"
+	_CAP = "cap"
 )
 
-var KINDS = strings_.NewStrings(HEX, BIN, UP, LOW, CAP)
+var _KINDS = strings_.NewStrings(_HEX, _BIN, _UP, _LOW, _CAP)

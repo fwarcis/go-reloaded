@@ -10,21 +10,20 @@ import (
 )
 
 func main() {
-	inputPath := os.Args[1]
-	outputPath := os.Args[2]
+	if len(os.Args) != 3 {
+		fmt.Println("Args number must be 3")
+		return
+	}
 
+	inputPath := os.Args[1]
 	_, inputErr := os.Stat(inputPath)
 	error_.Print(inputErr)
 
+	outputPath := os.Args[2]
 	_, outputErr := os.Stat(outputPath)
 	error_.Print(outputErr)
 
-	if len(os.Args) != 3 {
-		fmt.Println("Args must be input & output filepaths")
-	}
-
 	if inputErr != nil || outputErr != nil || len(os.Args) != 3 {
-		os.Exit(1)
 		return
 	}
 
