@@ -1,5 +1,7 @@
 package lexis
 
+import "go-reloaded/pkg/strings_"
+
 const (
 	LPAREN = "("
 	RPAREN = ")"
@@ -20,6 +22,4 @@ const (
 	CAP = "cap"
 )
 
-var KINDS = []string{
-	HEX, BIN, UP, LOW, CAP,
-}
+var KINDS = strings_.NewStrings(HEX, BIN, UP, LOW, CAP)
