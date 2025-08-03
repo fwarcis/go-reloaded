@@ -9,11 +9,21 @@ func TestSpaces(t *testing.T) {
 	lxr := Lexer{}
 	expected := []Lexeme{
 		{Content: "fads"},
+		{Content: "f4freg5"},
+		{Content: "54654"},
+		{Content: "gfds"},
+		{Content: "g45"},
+		{Content: "gdfh56"},
+		{Content: "rf34gg5trgdfh56"},
+		{Content: "nfasd"},
+		{Content: "f"},
+		{Content: "t3f4gt"},
 	}
 
 	lxr.Add("  \t \n \r fads\r\n f4freg5\n 54654\n\t gfds\t\n g45\r\n gdfh56\t\n\rf34gg5trgdfh56\t\n\r\nfasd\nf\n\t3f4gt \n\r")
 
 	if !lxr.Lexemes.Equal(expected) {
+		t.Errorf("Expected %v, got %v", expected, lxr.Lexemes.Elements)
 	}
 }
 
