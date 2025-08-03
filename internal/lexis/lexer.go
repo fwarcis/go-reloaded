@@ -1,11 +1,15 @@
 package lexis
 
+import "go-reloaded/pkg/collections"
+
+type Lexemes = collections.Collection[Lexeme]
+
 type Lexer struct {
 	Lexemes Lexemes
 }
 
 func (lxr *Lexer) Add(text string) {
-	rawLexemes := separateBySpaceOrEOL(text)
+	rawLexemes := separateBySpace(text)
 
 	for i := 0; i < len(rawLexemes.Elements)-1; i++ {
 		curLexeme := &rawLexemes.Elements[i]

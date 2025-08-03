@@ -1,4 +1,4 @@
-package error_
+package errors
 
 import "fmt"
 

@@ -1,10 +1,10 @@
-package file
+package files
 
 import (
 	"bufio"
 	"os"
 
-	"go-reloaded/pkg/error_"
+	"go-reloaded/pkg/errors"
 )
 
 type LineReader struct {
@@ -24,7 +24,7 @@ func (r *LineReader) Next() string {
 		return ""
 	}
 
-	error_.Check(r.scanner.Err())
+	errors.Check(r.scanner.Err())
 
 	return r.scanner.Text()
 }

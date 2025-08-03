@@ -5,8 +5,8 @@ import (
 	"os"
 
 	"go-reloaded/internal/lexis"
-	"go-reloaded/pkg/error_"
-	"go-reloaded/pkg/file"
+	"go-reloaded/pkg/errors"
+	"go-reloaded/pkg/files"
 )
 
 func main() {
@@ -17,20 +17,20 @@ func main() {
 
 	inputPath := os.Args[1]
 	_, inputErr := os.Stat(inputPath)
-	error_.Print(inputErr)
+	errors.Print(inputErr)
 
 	outputPath := os.Args[2]
 	_, outputErr := os.Stat(outputPath)
-	error_.Print(outputErr)
+	errors.Print(outputErr)
 
 	if inputErr != nil || outputErr != nil || len(os.Args) != 3 {
 		return
 	}
 
 	input, e := os.Open(inputPath)
-	error_.Check(e)
+	errors.Check(e)
 
-	reader := file.NewLineReader(input)
+	reader := files.NewLineReader(input)
 	lexer := lexis.Lexer{}
 
 	for text := reader.Next(); text != ""; text = reader.Next() {

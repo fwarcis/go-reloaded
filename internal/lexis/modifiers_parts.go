@@ -1,6 +1,6 @@
 package lexis
 
-import "go-reloaded/pkg/strings_"
+import "go-reloaded/pkg/collections"
 
 const (
 	_LPAREN = "("
@@ -22,4 +22,4 @@ const (
 	_CAP = "cap"
 )
 
-var _KINDS = strings_.NewStrings(_HEX, _BIN, _UP, _LOW, _CAP)
+var _KINDS = collections.NewCollection(_HEX, _BIN, _UP, _LOW, _CAP)
