@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"go-reloaded/cmd/lexis"
+	"go-reloaded/internal/lexis"
 	"go-reloaded/pkg/error_"
 	"go-reloaded/pkg/file"
 )
