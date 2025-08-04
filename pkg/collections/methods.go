@@ -19,3 +19,13 @@ func (coll *Collection[T]) Equal(v []T) bool {
 func (coll *Collection[T]) Append(vs ...T) {
 	coll.Elements = append(coll.Elements, vs...)
 }
+
+func (coll *Collection[T]) Remove(vs ...T) {
+	for i, e := range coll.Elements {
+		for _, v := range vs {
+			if e == v {
+				coll.Elements = slices.Concat(coll.Elements[:i], coll.Elements[i+1:])
+			}
+		}
+	}
+}

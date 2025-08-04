@@ -18,12 +18,12 @@ func (lxr *Lexer) Add(text string) {
 
 		if modWithNumber := makeModifier(modLexemeContent); modWithNumber != nil {
 			curLexeme.Content = modLexemeContent
-			curLexeme.Modifier = modWithNumber
-			*nextLexeme = Lexeme{}
+			curLexeme.Modifier = *modWithNumber
+			rawLexemes.Remove(*nextLexeme)
 		} else if simpleModOfCur := makeModifier(curLexeme.Content); simpleModOfCur != nil {
-			curLexeme.Modifier = simpleModOfCur
+			curLexeme.Modifier = *simpleModOfCur
 		} else if simpleModofNext := makeModifier(nextLexeme.Content); simpleModofNext != nil {
-			nextLexeme.Modifier = simpleModofNext
+			nextLexeme.Modifier = *simpleModofNext
 		}
 	}
 
