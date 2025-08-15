@@ -12,10 +12,10 @@ type LineReader struct {
 	scanner *bufio.Scanner
 }
 
-func NewLineReader(file *os.File) LineReader {
+func NewLineReader(f *os.File) LineReader {
 	return LineReader{
-		file:    file,
-		scanner: bufio.NewScanner(file),
+		file:    f,
+		scanner: bufio.NewScanner(f),
 	}
 }
 

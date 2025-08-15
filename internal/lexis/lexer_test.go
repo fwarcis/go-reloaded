@@ -312,7 +312,7 @@ func TestWordsWithModifiers(t *testing.T) {
 			{Content: "234)fasdf"},
 			{Content: " "},
 			{Content: " "},
-			{Content: "fasdf"},
+			{Content: "fadsf"},
 			{Content: " "},
 			{Content: "asdf"},
 			{Content: " "},
