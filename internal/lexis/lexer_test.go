@@ -270,15 +270,15 @@ func TestModifiersWithoutNumber(t *testing.T) {
 	test := tests.Test[Lexeme]{
 		T: t,
 		Expected: []Lexeme{
-			{Content: "(hex)", Modifier: Modifier{Kind: _HEX, ToTurn: 1}},
+			{Content: "(hex)", Modifier: Modifier{Kind: HEX, ToTurn: 1}},
 			{Content: " "},
-			{Content: "(low)", Modifier: Modifier{Kind: _LOW, ToTurn: 1}},
+			{Content: "(low)", Modifier: Modifier{Kind: LOW, ToTurn: 1}},
 			{Content: " "},
-			{Content: "(bin)", Modifier: Modifier{Kind: _BIN, ToTurn: 1}},
+			{Content: "(bin)", Modifier: Modifier{Kind: BIN, ToTurn: 1}},
 			{Content: " "},
-			{Content: "(up)", Modifier: Modifier{Kind: _UP, ToTurn: 1}},
+			{Content: "(up)", Modifier: Modifier{Kind: UP, ToTurn: 1}},
 			{Content: " "},
-			{Content: "(cap)", Modifier: Modifier{Kind: _CAP, ToTurn: 1}},
+			{Content: "(cap)", Modifier: Modifier{Kind: CAP, ToTurn: 1}},
 		},
 		Got: lxr.Lexemes.Elements,
 	}
@@ -290,7 +290,7 @@ func TestModifiersWithNumber(t *testing.T) {
 	expected := collections.NewCollection[Lexeme]()
 	nums := []int{0, 1, 2, 3, 10, 11, 123}
 
-	for _, kind := range _KINDS.Elements {
+	for _, kind := range _MODS.Elements {
 		for _, n := range nums {
 			content := fmt.Sprintf("(%s, %d)", kind, n)
 			expected.Append(Lexeme{
@@ -325,7 +325,7 @@ func TestWordsWithModifiers(t *testing.T) {
 			{Content: " "},
 			{Content: "234)fasdf"},
 			{Content: " "},
-			{Content: "(hex, 234)", Modifier: Modifier{Kind: _HEX, ToTurn: 234}},
+			{Content: "(hex, 234)", Modifier: Modifier{Kind: HEX, ToTurn: 234}},
 			{Content: " "},
 			{Content: "fasdf"},
 			{Content: " "},
@@ -346,13 +346,13 @@ func TestWordsWithModifiers(t *testing.T) {
 			{Content: " "},
 			{Content: "adsf(cap)"},
 			{Content: " "},
-			{Content: "(low)", Modifier: Modifier{Kind: _LOW, ToTurn: 1}},
+			{Content: "(low)", Modifier: Modifier{Kind: LOW, ToTurn: 1}},
 			{Content: "(cap"},
 			{Content: ","},
 			{Content: " "},
 			{Content: "fdsaf"},
 			{Content: " "},
-			{Content: "(low)", Modifier: Modifier{Kind: _LOW, ToTurn: 1}},
+			{Content: "(low)", Modifier: Modifier{Kind: LOW, ToTurn: 1}},
 			{Content: " "},
 			{Content: "fdsf"},
 			{Content: " "},

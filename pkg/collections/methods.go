@@ -36,3 +36,11 @@ func (coll *Collection[T]) RemoveAll(vs ...T) {
 		}
 	}
 }
+
+func (coll *Collection[T]) Reverse() {
+	for i := 0; i < len(coll.Elements)/2; i++ {
+		buf := coll.Elements[len(coll.Elements)-1-i]
+		coll.Elements[len(coll.Elements)-1-i] = coll.Elements[i]
+		coll.Elements[i] = buf
+	}
+}

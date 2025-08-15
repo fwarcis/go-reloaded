@@ -13,5 +13,5 @@ func ends(i int, runes []rune) bool {
 }
 
 func validKind(mod Modifier) bool {
-	return _KINDS.Contains(mod.Kind)
+	return _MODS.Contains(mod.Kind)
 }

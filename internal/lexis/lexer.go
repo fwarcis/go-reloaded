@@ -18,6 +18,7 @@ func (lxr *Lexer) Add(text string) {
 func assignModifiersWithoutNumber(l *[]Lexeme) {
 	for i := range *l {
 		if m := makeModifier((*l)[i].Content); m != nil {
+			(*l)[i].Kind = MOD
 			(*l)[i].Modifier = *m
 		}
 	}
@@ -36,6 +37,7 @@ func assignModifiersWithNumber(l *[]Lexeme) {
 		FourLexemesContent := lexeme1.Content + lexeme2.Content + lexeme3.Content + lexeme4.Content
 		if modWithNumber := makeModifier(FourLexemesContent); modWithNumber != nil {
 			lexeme1.Content = FourLexemesContent
+			lexeme1.Kind = MOD
 			lexeme1.Modifier = *modWithNumber
 			*lexeme2 = Lexeme{}
 			*lexeme3 = Lexeme{}

@@ -10,6 +10,7 @@ type Lexemes = collections.Collection[Lexeme]
 
 type Lexeme struct {
 	Content  string
+	Kind     string
 	Modifier Modifier
 }
 
@@ -27,15 +28,17 @@ func separateByStopRune(text string) Lexemes {
 		if !isStopRune(r) {
 			lexeme.Content += string(r)
 		} else if isStopRune(r) && lexeme.Content != "" {
+			lexeme.Kind = WORD
 			lexemes.Append(lexeme)
 			lexeme = Lexeme{}
 		}
 
 		if isStopRune(r) {
-			lexemes.Append(Lexeme{Content: string(r)})
+			lexemes.Append(Lexeme{Content: string(r), Kind: PUNCT})
 		}
 
 		if ends(i, runes) && lexeme.Content != "" {
+			lexeme.Kind = WORD
 			lexemes.Append(lexeme)
 		}
 	}

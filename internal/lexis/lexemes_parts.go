@@ -15,14 +15,14 @@ const (
 )
 
 const (
-	_HEX = "hex"
-	_BIN = "bin"
-	_UP  = "up"
-	_LOW = "low"
-	_CAP = "cap"
+	HEX = "hex"
+	BIN = "bin"
+	UP  = "up"
+	LOW = "low"
+	CAP = "cap"
 )
 
 var (
-	_KINDS  = collections.NewCollection(_HEX, _BIN, _UP, _LOW, _CAP)
+	_MODS   = collections.NewCollection(HEX, BIN, UP, LOW, CAP)
 	_PUNCTS = collections.NewCollection(".", _COMMA, "!", "?", ":", ";")
 )

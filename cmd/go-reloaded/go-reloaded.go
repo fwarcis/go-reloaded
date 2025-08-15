@@ -5,6 +5,8 @@ import (
 	"os"
 
 	"go-reloaded/internal/lexis"
+	"go-reloaded/internal/semantics"
+	"go-reloaded/internal/syntax"
 	"go-reloaded/pkg/errors"
 	"go-reloaded/pkg/files"
 )
@@ -37,7 +39,10 @@ func main() {
 		lexer.Add(text)
 	}
 
-	for _, l := range lexer.Lexemes.Elements {
+	text := semantics.Execute(
+		syntax.Fix(lexer.Lexemes))
+
+	for _, l := range text.Elements {
 		fmt.Print(l.Content, " ")
 		fmt.Println(l.Modifier)
 	}
