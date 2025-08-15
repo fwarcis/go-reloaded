@@ -263,7 +263,29 @@ func TestWordsWithSpaces(t *testing.T) {
 	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
-func TestModifiers(t *testing.T) {
+func TestModifiersWithoutNumber(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("(hex) (low) (bin) (up) (cap)")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "(hex)", Modifier: Modifier{Kind: _HEX, ToTurn: 1}},
+			{Content: " "},
+			{Content: "(low)", Modifier: Modifier{Kind: _LOW, ToTurn: 1}},
+			{Content: " "},
+			{Content: "(bin)", Modifier: Modifier{Kind: _BIN, ToTurn: 1}},
+			{Content: " "},
+			{Content: "(up)", Modifier: Modifier{Kind: _UP, ToTurn: 1}},
+			{Content: " "},
+			{Content: "(cap)", Modifier: Modifier{Kind: _CAP, ToTurn: 1}},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
+
+func TestModifiersWithNumber(t *testing.T) {
 	lxr := Lexer{}
 	expected := collections.NewCollection[Lexeme]()
 	nums := []int{0, 1, 2, 3, 10, 11, 123}
@@ -293,6 +315,7 @@ func TestModifiers(t *testing.T) {
 func TestWordsWithModifiers(t *testing.T) {
 	lxr := Lexer{}
 	lxr.Add("fasdfsad(cap, 234)fasdf (hex, 234) fasdf (low, 234)fasdf  fadsf asdf (cap)fasdf  fas adsf(cap) (low)")
+	lxr.Add("(cap, fdsaf (low) fdsf (low, fsadf (tes, fasd cap, fsad cap,) up) Up,) (Up) (low, (low, (hex, ) (hex, s) asdf(hex)")
 
 	test := tests.Test[Lexeme]{
 		T: t,
@@ -324,6 +347,59 @@ func TestWordsWithModifiers(t *testing.T) {
 			{Content: "adsf(cap)"},
 			{Content: " "},
 			{Content: "(low)", Modifier: Modifier{Kind: _LOW, ToTurn: 1}},
+			{Content: "(cap"},
+			{Content: ","},
+			{Content: " "},
+			{Content: "fdsaf"},
+			{Content: " "},
+			{Content: "(low)", Modifier: Modifier{Kind: _LOW, ToTurn: 1}},
+			{Content: " "},
+			{Content: "fdsf"},
+			{Content: " "},
+			{Content: "(low"}, // начало с low с параметрами
+			{Content: ","},
+			{Content: " "},
+			{Content: "fsadf"},
+			{Content: " "},
+			{Content: "(tes"},
+			{Content: ","},
+			{Content: " "},
+			{Content: "fasd"},
+			{Content: " "},
+			{Content: "cap"},
+			{Content: ","},
+			{Content: " "},
+			{Content: "fsad"},
+			{Content: " "},
+			{Content: "cap"},
+			{Content: ","},
+			{Content: ")"}, //
+			{Content: " "},
+			{Content: "up)"},
+			{Content: " "},
+			{Content: "Up"},
+			{Content: ","},
+			{Content: ")"},
+			{Content: " "},
+			{Content: "(Up)"},
+			{Content: " "},
+			{Content: "(low"},
+			{Content: ","},
+			{Content: " "},
+			{Content: "(low"},
+			{Content: ","},
+			{Content: " "},
+			{Content: "(hex"},
+			{Content: ","},
+			{Content: " "},
+			{Content: ")"},
+			{Content: " "},
+			{Content: "(hex"},
+			{Content: ","},
+			{Content: " "},
+			{Content: "s)"},
+			{Content: " "},
+			{Content: "asdf(hex)"},
 		},
 		Got: lxr.Lexemes.Elements,
 	}

@@ -7,15 +7,32 @@ type Lexer struct {
 func (lxr *Lexer) Add(text string) {
 	rawLexemes := separateByStopRune(text).Elements
 
-	for i := range rawLexemes {
-		if len(rawLexemes)-(i+4) < 0 {
+	assignModifiersWithoutNumber(&rawLexemes)
+	assignModifiersWithNumber(&rawLexemes)
+
+	toAppend := Lexemes{Elements: rawLexemes}
+	toAppend.RemoveAll(Lexeme{})
+	lxr.Lexemes.Append(toAppend.Elements...)
+}
+
+func assignModifiersWithoutNumber(l *[]Lexeme) {
+	for i := range *l {
+		if m := makeModifier((*l)[i].Content); m != nil {
+			(*l)[i].Modifier = *m
+		}
+	}
+}
+
+func assignModifiersWithNumber(l *[]Lexeme) {
+	for i := range *l {
+		if len(*l)-(i+4) < 0 {
 			break
 		}
 
-		lexeme1 := &rawLexemes[i]
-		lexeme2 := &rawLexemes[i+1]
-		lexeme3 := &rawLexemes[i+2]
-		lexeme4 := &rawLexemes[i+3]
+		lexeme1 := &(*l)[i]
+		lexeme2 := &(*l)[i+1]
+		lexeme3 := &(*l)[i+2]
+		lexeme4 := &(*l)[i+3]
 		FourLexemesContent := lexeme1.Content + lexeme2.Content + lexeme3.Content + lexeme4.Content
 		if modWithNumber := makeModifier(FourLexemesContent); modWithNumber != nil {
 			lexeme1.Content = FourLexemesContent
@@ -23,24 +40,6 @@ func (lxr *Lexer) Add(text string) {
 			*lexeme2 = Lexeme{}
 			*lexeme3 = Lexeme{}
 			*lexeme4 = Lexeme{}
-		} else if j, simpleMod := makeSimpleModifier(rawLexemes, i); simpleMod != nil {
-			rawLexemes[j].Modifier = *simpleMod
 		}
 	}
-
-	toAppend := Lexemes{Elements: rawLexemes}
-	toAppend.RemoveAll(Lexeme{})
-	lxr.Lexemes.Append(toAppend.Elements...)
-}
-
-func makeSimpleModifier(l []Lexeme, i int) (int, *Modifier) {
-	for j, lexeme := range l[i : i+4] {
-		simpleModOfCur := makeModifier(lexeme.Content)
-
-		if simpleModOfCur != nil {
-			return j, simpleModOfCur
-		}
-	}
-
-	return -1, nil
 }
