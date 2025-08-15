@@ -4,7 +4,6 @@ import "go-reloaded/internal/lexis"
 
 func Execute(lexemes lexis.Lexemes) lexis.Lexemes {
 	lexemes.Reverse()
-
 	var mod lexis.Modifier = lexis.Modifier{}
 	var modFunc ModFunc = nil
 
