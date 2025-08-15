@@ -1,6 +1,8 @@
 package lexis
 
-import "go-reloaded/pkg/collections"
+import (
+	"go-reloaded/pkg/collections"
+)
 
 type Lexemes = collections.Collection[Lexeme]
 
@@ -19,12 +21,15 @@ func (lxr *Lexer) Add(text string) {
 		if modWithNumber := makeModifier(modLexemeContent); modWithNumber != nil {
 			curLexeme.Content = modLexemeContent
 			curLexeme.Modifier = *modWithNumber
-			rawLexemes.Remove(*nextLexeme)
+
+			nextLexeme = &Lexeme{}
 		} else if simpleModOfCur := makeModifier(curLexeme.Content); simpleModOfCur != nil {
 			curLexeme.Modifier = *simpleModOfCur
 		} else if simpleModofNext := makeModifier(nextLexeme.Content); simpleModofNext != nil {
 			nextLexeme.Modifier = *simpleModofNext
 		}
+
+		rawLexemes.RemoveAll(Lexeme{})
 	}
 
 	lxr.Lexemes.Append(rawLexemes.Elements...)

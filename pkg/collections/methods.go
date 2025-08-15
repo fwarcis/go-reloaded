@@ -20,7 +20,7 @@ func (coll *Collection[T]) Append(vs ...T) {
 	coll.Elements = append(coll.Elements, vs...)
 }
 
-func (coll *Collection[T]) Remove(vs ...T) {
+func (coll *Collection[T]) RemoveAll(vs ...T) {
 	for i, e := range coll.Elements {
 		for _, v := range vs {
 			if e == v {

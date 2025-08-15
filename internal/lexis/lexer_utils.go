@@ -6,6 +6,33 @@ import (
 	"go-reloaded/pkg/collections"
 )
 
+func separateBySpace(text string) Lexemes {
+	runes := []rune(text)
+	lexeme := Lexeme{Content: ""}
+	lexemes := Lexemes{}
+
+	for i, r := range runes {
+		if !isStopRune(r) {
+			lexeme.Content += string(r)
+		} else {
+			lexemes.Append(lexeme)
+			lexemes.Append(Lexeme{Content: string(r)})
+			lexeme = Lexeme{}
+		}
+
+		if (isStopRune(r) || isEnd(i, runes)) && lexeme.Content != "" {
+			lexemes.Append(lexeme)
+			lexeme = Lexeme{}
+		}
+	}
+
+	return lexemes
+}
+
+func isStopRune(r rune) bool {
+	return unicode.IsSpace(r) || unicode.IsPunct(r)
+}
+
 func makeModifier(content string) *Modifier {
 	expected := collections.NewCollection(_LPAREN)
 	mod := &Modifier{}
@@ -35,6 +62,10 @@ func makeModifier(content string) *Modifier {
 	}
 
 	return mod
+}
+
+func isEnd(i int, runes []rune) bool {
+	return i == len(runes)-1
 }
 
 func isValidKind(mod Modifier) bool {

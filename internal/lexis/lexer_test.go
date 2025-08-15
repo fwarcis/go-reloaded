@@ -135,17 +135,19 @@ func TestModifiers(t *testing.T) {
 
 func TestWordsWithModifiers(t *testing.T) {
 	lxr := Lexer{}
-	lxr.Add("fasdfsad(cap, 234)fasdf (hex, 234) fasdf (low, 234)fasdf (cap)fasdf  fas adsf(cap) (low)")
+	lxr.Add("fasdfsad(cap, 234)fasdf (hex,  234) fasdf (low, 234)fasdf  fadsf asdf (cap)fasdf  fas adsf(cap) (low)")
 
 	test := tests.Test[Lexeme]{
 		T: t,
 		Expected: []Lexeme{
 			{Content: "fasdfsad(cap,"},
 			{Content: "234)fasdf"},
-			{Content: "(hex, 234)", Modifier: Modifier{Kind: _HEX, ToTurn: 234}},
+			{Content: "(hex,  234)", Modifier: Modifier{Kind: _HEX, ToTurn: 234}}, // !!!!!!!!!!!!! got: {(low, {low 0}}
 			{Content: "fasdf"},
 			{Content: "(low,"}, // !!!!!!!!!!!!! got: {(low, {low 0}}
 			{Content: "234)fasdf"},
+			{Content: "fasdf"},
+			{Content: "asdf"},
 			{Content: "(cap)fasdf"},
 			{Content: "fas"},
 			{Content: "adsf(cap)"},
