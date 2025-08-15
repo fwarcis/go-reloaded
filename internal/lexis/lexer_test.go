@@ -329,7 +329,7 @@ func TestWordsWithModifiers(t *testing.T) {
 			{Content: " "},
 			{Content: "fasdf"},
 			{Content: " "},
-			{Content: "(low"}, // !!!!!!!!!!!!! got: {(low, {low 0}}
+			{Content: "(low"},
 			{Content: ","},
 			{Content: " "},
 			{Content: "234)fasdf"},
@@ -356,7 +356,7 @@ func TestWordsWithModifiers(t *testing.T) {
 			{Content: " "},
 			{Content: "fdsf"},
 			{Content: " "},
-			{Content: "(low"}, // начало с low с параметрами
+			{Content: "(low"},
 			{Content: ","},
 			{Content: " "},
 			{Content: "fsadf"},
