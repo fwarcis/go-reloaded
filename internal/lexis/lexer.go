@@ -1,36 +1,31 @@
 package lexis
 
-import (
-	"go-reloaded/pkg/collections"
-)
-
-type Lexemes = collections.Collection[Lexeme]
-
 type Lexer struct {
 	Lexemes Lexemes
 }
 
 func (lxr *Lexer) Add(text string) {
-	rawLexemes := separateBySpace(text)
+	rawLexemes := separateByStopRune(text)
 
-	for i := 0; i < len(rawLexemes.Elements)-1; i++ {
+	for i := 0; i < len(rawLexemes.Elements)-3; i++ {
 		curLexeme := &rawLexemes.Elements[i]
-		nextLexeme := &rawLexemes.Elements[i+1]
-		modLexemeContent := curLexeme.Content + " " + nextLexeme.Content
+		commaLexeme := &rawLexemes.Elements[i+1]
+		whitespaceLexeme := &rawLexemes.Elements[i+2]
+		numAndLparenLexeme := &rawLexemes.Elements[i+3]
+		FourLexemesContent := curLexeme.Content + commaLexeme.Content + whitespaceLexeme.Content + numAndLparenLexeme.Content
 
-		if modWithNumber := makeModifier(modLexemeContent); modWithNumber != nil {
-			curLexeme.Content = modLexemeContent
+		if modWithNumber := makeModifier(FourLexemesContent); modWithNumber != nil {
+			curLexeme.Content = FourLexemesContent
 			curLexeme.Modifier = *modWithNumber
 
-			nextLexeme = &Lexeme{}
+			*commaLexeme = Lexeme{}
+			*whitespaceLexeme = Lexeme{}
+			*numAndLparenLexeme = Lexeme{}
 		} else if simpleModOfCur := makeModifier(curLexeme.Content); simpleModOfCur != nil {
 			curLexeme.Modifier = *simpleModOfCur
-		} else if simpleModofNext := makeModifier(nextLexeme.Content); simpleModofNext != nil {
-			nextLexeme.Modifier = *simpleModofNext
 		}
-
-		rawLexemes.RemoveAll(Lexeme{})
 	}
 
+	rawLexemes.RemoveAll(Lexeme{})
 	lxr.Lexemes.Append(rawLexemes.Elements...)
 }

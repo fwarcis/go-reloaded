@@ -22,4 +22,7 @@ const (
 	_CAP = "cap"
 )
 
-var _KINDS = collections.NewCollection(_HEX, _BIN, _UP, _LOW, _CAP)
+var (
+	_KINDS  = collections.NewCollection(_HEX, _BIN, _UP, _LOW, _CAP)
+	_PUNCTS = collections.NewCollection(".", _COMMA, "!", "?", ":", ";")
+)

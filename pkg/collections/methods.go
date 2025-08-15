@@ -21,11 +21,18 @@ func (coll *Collection[T]) Append(vs ...T) {
 }
 
 func (coll *Collection[T]) RemoveAll(vs ...T) {
-	for i, e := range coll.Elements {
+	for i := 0; i < len(coll.Elements); {
+		deletedInIter := false
+
 		for _, v := range vs {
-			if e == v {
+			if coll.Elements[i] == v {
 				coll.Elements = slices.Concat(coll.Elements[:i], coll.Elements[i+1:])
+				deletedInIter = true
 			}
+		}
+
+		if !deletedInIter {
+			i++
 		}
 	}
 }
