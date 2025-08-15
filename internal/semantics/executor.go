@@ -21,5 +21,6 @@ func Execute(lexemes lexis.Lexemes) lexis.Lexemes {
 	}
 
 	lexemes.RemoveAll(lexis.Lexeme{})
+	lexemes.Reverse()
 	return lexemes
 }

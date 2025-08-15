@@ -39,11 +39,10 @@ func main() {
 		lexer.Add(text)
 	}
 
-	text := semantics.Execute(
-		syntax.Fix(lexer.Lexemes))
+	lexemes := syntax.Fix(
+		semantics.Execute(lexer.Lexemes))
 
-	for _, l := range text.Elements {
-		fmt.Print(l.Content, " ")
-		fmt.Println(l.Modifier)
+	for _, l := range lexemes.Elements {
+		fmt.Print(l.Content)
 	}
 }
