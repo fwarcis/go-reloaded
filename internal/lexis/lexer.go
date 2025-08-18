@@ -5,43 +5,58 @@ type Lexer struct {
 }
 
 func (lxr *Lexer) Add(text string) {
-	rawLexemes := separateByStopRune(text).Elements
+	lexemes := separateByStopRune(text)
 
-	assignModifiersWithoutNumber(&rawLexemes)
-	assignModifiersWithNumber(&rawLexemes)
+	assignModsWithoutNum(lexemes.Elements)
+	lexemes.RemoveAll(Lexeme{})
 
-	toAppend := Lexemes{Elements: rawLexemes}
-	toAppend.RemoveAll(Lexeme{})
-	lxr.Lexemes.Append(toAppend.Elements...)
+	assignModsWithNum(lexemes.Elements)
+	lexemes.RemoveAll(Lexeme{})
+
+	lxr.Lexemes.Append(lexemes.Elements...)
 }
 
-func assignModifiersWithoutNumber(l *[]Lexeme) {
-	for i := range *l {
-		if m := makeModifier((*l)[i].Content); m != nil {
-			(*l)[i].Kind = MOD
-			(*l)[i].Modifier = *m
+func assignModsWithoutNum(l []Lexeme) {
+	for i := 0; len(l)-(i+MOD_WITHOUT_NUM_PARTS) >= 0; {
+		lexeme1 := &(l)[i]
+		lexeme2 := &(l)[i+1]
+		lexeme3 := &(l)[i+2]
+		ThreeLexemesContent := lexeme1.Content + lexeme2.Content + lexeme3.Content
+
+		if mod := makeModWithoutNum(ThreeLexemesContent); mod != nil {
+			lexeme1.Content = ThreeLexemesContent
+			lexeme1.Kind = MOD_L
+			lexeme1.Modifier = *mod
+			*lexeme2 = Lexeme{}
+			*lexeme3 = Lexeme{}
+			i += MOD_WITHOUT_NUM_PARTS
+		} else {
+			i++
 		}
 	}
 }
 
-func assignModifiersWithNumber(l *[]Lexeme) {
-	for i := range *l {
-		if len(*l)-(i+4) < 0 {
-			break
-		}
+func assignModsWithNum(l []Lexeme) {
+	for i := 0; len(l)-(i+MOD_WITH_NUM_PARTS) >= 0; {
+		lexeme1 := &(l)[i]
+		lexeme2 := &(l)[i+1]
+		lexeme3 := &(l)[i+2]
+		lexeme4 := &(l)[i+3]
+		lexeme5 := &(l)[i+4]
+		FiveLexemesContent := lexeme1.Content + lexeme2.Content +
+			lexeme3.Content + lexeme4.Content + lexeme5.Content
 
-		lexeme1 := &(*l)[i]
-		lexeme2 := &(*l)[i+1]
-		lexeme3 := &(*l)[i+2]
-		lexeme4 := &(*l)[i+3]
-		FourLexemesContent := lexeme1.Content + lexeme2.Content + lexeme3.Content + lexeme4.Content
-		if modWithNumber := makeModifier(FourLexemesContent); modWithNumber != nil {
-			lexeme1.Content = FourLexemesContent
-			lexeme1.Kind = MOD
-			lexeme1.Modifier = *modWithNumber
+		if mod := makeModWithNum(FiveLexemesContent); mod != nil {
+			lexeme1.Content = FiveLexemesContent
+			lexeme1.Kind = MOD_L
+			lexeme1.Modifier = *mod
 			*lexeme2 = Lexeme{}
 			*lexeme3 = Lexeme{}
 			*lexeme4 = Lexeme{}
+			*lexeme5 = Lexeme{}
+			i += MOD_WITH_NUM_PARTS
+		} else {
+			i++
 		}
 	}
 }

@@ -9,9 +9,9 @@ import (
 	"go-reloaded/pkg/errors"
 )
 
-type ModFunc = func(string) string
+type Modify = func(string) string
 
-func choose(kind string) ModFunc {
+func choose(kind string) Modify {
 	switch kind {
 	case lexis.UP:
 		return strings.ToUpper
@@ -34,7 +34,7 @@ func capitilize(s string) string {
 	return strings.ToUpper(first) + string(runes[1:])
 }
 
-func dec(base int) ModFunc {
+func dec(base int) Modify {
 	return func(s string) string {
 		decimal, e := strconv.ParseInt(s, base, 64)
 		errors.Check(e)

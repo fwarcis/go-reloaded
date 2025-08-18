@@ -1,0 +1,18 @@
+package lexis
+
+import "go-reloaded/pkg/collections"
+
+const (
+	HEX = "hex"
+	BIN = "bin"
+	UP  = "up"
+	LOW = "low"
+	CAP = "cap"
+)
+
+var (
+	_MODS         = collections.NewCollection(HEX, BIN, UP, LOW, CAP)
+	_PWORD_PUNCTS = collections.NewCollection(".", "...", ",", "!", "?", "!?", ":", ";", ")")
+	_NWORD_PUNCTS = collections.NewCollection("(")
+	_PUNCTS       = _PWORD_PUNCTS.Concat(_NWORD_PUNCTS)
+)

@@ -34,15 +34,14 @@ func main() {
 
 	reader := files.NewLineReader(input)
 	lexer := lexis.Lexer{}
-
 	for text := reader.Next(); text != ""; text = reader.Next() {
 		lexer.Add(text)
 	}
+	semantics.Execute(&lexer.Lexemes)
+	text := syntax.ToText(lexer.Lexemes)
 
-	lexemes := syntax.Fix(
-		semantics.Execute(lexer.Lexemes))
-
-	for _, l := range lexemes.Elements {
-		fmt.Print(l.Content)
-	}
+	// for _, l := range lexer.Lexemes.Elements {
+	// 	fmt.Print(l.Content)
+	// }
+	fmt.Print(text)
 }
