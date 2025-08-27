@@ -1,1 +1,1 @@
-call an (people(up,20)) FOR (low, 100) real(cap,2)
+call an (people(up,20)) FOR (low, 100) real(cap, 2)
