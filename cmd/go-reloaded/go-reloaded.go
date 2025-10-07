@@ -31,17 +31,22 @@ func main() {
 
 	input, e := os.Open(inputPath)
 	errors.Check(e)
+	defer input.Close()
 
 	reader := files.NewLineReader(input)
+	output, e := os.Create(outputPath)
+	errors.Check(e)
+	defer output.Close()
+
 	lexer := lexis.Lexer{}
 	for text := reader.Next(); text != ""; text = reader.Next() {
 		lexer.Add(text)
-	}
-	semantics.Execute(&lexer.Lexemes)
-	text := syntax.ToText(lexer.Lexemes)
+		semantics.Execute(&lexer.Lexemes)
+		syntax.CorrectArticles(&lexer.Lexemes)
+		handled := syntax.ToText(lexer.Lexemes)
 
-	// for _, l := range lexer.Lexemes.Elements {
-	// 	fmt.Print(l.Content)
-	// }
-	fmt.Print(text)
+		lexer.Clear()
+
+		output.WriteString(handled + "\n")
+	}
 }
