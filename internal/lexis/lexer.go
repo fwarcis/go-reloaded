@@ -16,6 +16,10 @@ func (lxr *Lexer) Add(text string) {
 	lxr.Lexemes.Append(lexemes.Elements...)
 }
 
+func (lxr *Lexer) Clear() {
+	lxr.Lexemes = Lexemes{}
+}
+
 func assignModsWithoutNum(l []Lexeme) {
 	for i := 0; len(l)-(i+_LEXEMES_FOR_MOD_WITHOUT_NUM) >= 0; {
 		lexeme1 := &(l)[i]
