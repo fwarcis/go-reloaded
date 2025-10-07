@@ -23,7 +23,7 @@ func assignModsWithoutNum(l []Lexeme) {
 		lexeme3 := &(l)[i+2]
 		ThreeLexemesContent := lexeme1.Content + lexeme2.Content + lexeme3.Content
 
-		if mod := makeModWithoutNum(ThreeLexemesContent); mod != nil {
+		if mod := modWithoutNum(ThreeLexemesContent); mod != nil {
 			lexeme1.Content = ThreeLexemesContent
 			lexeme1.Kind = MOD_L
 			lexeme1.Modifier = *mod
@@ -46,7 +46,7 @@ func assignModsWithNum(l []Lexeme) {
 		FiveLexemesContent := lexeme1.Content + lexeme2.Content +
 			lexeme3.Content + lexeme4.Content + lexeme5.Content
 
-		if mod := makeModWithNum(FiveLexemesContent); mod != nil {
+		if mod := modWithNum(FiveLexemesContent); mod != nil {
 			lexeme1.Content = FiveLexemesContent
 			lexeme1.Kind = MOD_L
 			lexeme1.Modifier = *mod

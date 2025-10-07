@@ -1,6 +1,8 @@
 package lexis
 
-import "go-reloaded/pkg/collections"
+import (
+	"go-reloaded/pkg/collections"
+)
 
 const (
 	HEX = "hex"

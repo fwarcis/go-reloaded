@@ -49,7 +49,7 @@ func separateByStopRune(text string) Lexemes {
 }
 
 func appendLemexe(lexemes *Lexemes, lexeme *Lexeme) {
-	if _ARTICLES.Contains(lexeme.Content) {
+	if ContainsInAnyForm(_ARTICLES, lexeme.Content) {
 		lexeme.Kind = ARTICLE_L
 	} else {
 		lexeme.Kind = WORD_L
