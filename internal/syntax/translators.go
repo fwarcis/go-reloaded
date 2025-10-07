@@ -31,6 +31,7 @@ func CorrectArticles(lexemes *lexis.Lexemes) {
 
 func ToText(lexemes lexis.Lexemes) string {
 	res := ""
+	quotation_mark_counter := 0
 
 	for i, l := range lexemes.Elements {
 		res += l.Content
@@ -39,8 +40,17 @@ func ToText(lexemes lexis.Lexemes) string {
 			break
 		}
 
-		if l.Kind == lexis.PWORD_PUNCT_L && lexemes.Elements[i+1].Kind != lexis.PWORD_PUNCT_L || (l.Kind == lexis.WORD_L || l.Kind == lexis.ARTICLE_L) && lexemes.Elements[i+1].Kind != lexis.PWORD_PUNCT_L {
+		if (l.Kind == lexis.PWORD_PUNCT_L && lexemes.Elements[i+1].Kind != lexis.PWORD_PUNCT_L ||
+			(l.Kind == lexis.WORD_L || l.Kind == lexis.ARTICLE_L) && lexemes.Elements[i+1].Kind != lexis.PWORD_PUNCT_L) && l.Kind != lexis.QUOTE_PUNCTS_L ||
+			lexemes.Elements[i+1].Kind == lexis.QUOTE_PUNCTS_L && quotation_mark_counter == 0 ||
+			l.Kind == lexis.QUOTE_PUNCTS_L && quotation_mark_counter == 1 {
 			res += " "
+		}
+
+		if l.Kind == lexis.QUOTE_PUNCTS_L && quotation_mark_counter == 0 {
+			quotation_mark_counter++
+		} else if quotation_mark_counter == 1 {
+			quotation_mark_counter = 0
 		}
 	}
 

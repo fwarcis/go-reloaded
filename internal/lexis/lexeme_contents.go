@@ -16,6 +16,7 @@ var (
 	_MODS         = collections.NewCollection(HEX, BIN, UP, LOW, CAP)
 	_PWORD_PUNCTS = collections.NewCollection(".", ",", "!", "?", ":", ";", ")")
 	_NWORD_PUNCTS = collections.NewCollection("(")
+	_QUOTE_PUNCTS = collections.NewCollection("'", "\"")
 	_PUNCTS       = _PWORD_PUNCTS.Concat(_NWORD_PUNCTS)
 	_ARTICLES     = collections.NewCollection("a", "an", "the")
 )

@@ -7,11 +7,12 @@ import (
 type Lexemes = collections.Collection[Lexeme]
 
 const (
-	WORD_L        = "word"
-	ARTICLE_L     = "article"
-	PWORD_PUNCT_L = "punctuation close to previous word"
-	NWORD_PUNCT_L = "punctuation close to next word"
-	MOD_L         = "mod"
+	WORD_L         = "word"
+	ARTICLE_L      = "article"
+	PWORD_PUNCT_L  = "punctuation close to previous word"
+	QUOTE_PUNCTS_L = "quotation mark"
+	NWORD_PUNCT_L  = "punctuation close to next word"
+	MOD_L          = "mod"
 )
 
 type Lexeme struct {
@@ -37,6 +38,8 @@ func separateByStopRune(text string) Lexemes {
 				lexemes.Append(Lexeme{Content: string(r), Kind: PWORD_PUNCT_L})
 			} else if _NWORD_PUNCTS.Contains(string(r)) {
 				lexemes.Append(Lexeme{Content: string(r), Kind: NWORD_PUNCT_L})
+			} else if _QUOTE_PUNCTS.Contains(string(r)) {
+				lexemes.Append(Lexeme{Content: string(r), Kind: QUOTE_PUNCTS_L})
 			}
 		}
 
