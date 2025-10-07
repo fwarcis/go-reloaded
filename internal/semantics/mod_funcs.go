@@ -29,6 +29,10 @@ func choose(kind string) Modify {
 }
 
 func capitilize(s string) string {
+	if len(s) == 0 {
+		return ""
+	}
+
 	runes := []rune(s)
 	first := string(runes[0])
 	return strings.ToUpper(first) + string(runes[1:])

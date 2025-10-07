@@ -1,6 +1,7 @@
 package lexis
 
 import (
+	"strings"
 	"unicode"
 
 	"go-reloaded/pkg/collections"
@@ -36,7 +37,7 @@ func makeModWithoutNum(content string) *Modifier {
 		if expected.Contains(_LPAREN_R) && r == '(' {
 			expected = collections.NewCollection(_MOD_R)
 		} else if expected.Contains(_MOD_R) && r != ',' && r != ')' && !ends(i, runes) {
-			mod.Kind += string(r)
+			mod.Kind += strings.ToLower(string(r))
 			expected = collections.NewCollection(_MOD_R, _RPAREN_R)
 		} else if expected.Contains(_RPAREN_R) && !expected.Contains(_DIGIT_R) && r == ')' && validKind(*mod) && ends(i, runes) {
 			mod.ToTurn = 1
@@ -58,7 +59,7 @@ func makeModWithNum(content string) *Modifier {
 		if expected.Contains(_LPAREN_R) && r == '(' {
 			expected = collections.NewCollection(_MOD_R)
 		} else if expected.Contains(_MOD_R) && r != ',' && r != ')' && !ends(i, runes) {
-			mod.Kind += string(r)
+			mod.Kind += strings.ToLower(string(r))
 			expected = collections.NewCollection(_MOD_R, _COMMA_R)
 		} else if expected.Contains(_COMMA_R) && r == ',' && validKind(*mod) && !ends(i, runes) {
 			expected = collections.NewCollection(_DIGIT_R)
