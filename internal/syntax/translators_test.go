@@ -4,10 +4,11 @@ import (
 	"testing"
 
 	"go-reloaded/internal/lexis"
+	"go-reloaded/internal/semantics"
 	"go-reloaded/pkg/tests"
 )
 
-func TestIndefiniteArticlesTranslatingSample1(t *testing.T) {
+func TestIndefiniteArticlesTranslating1(t *testing.T) {
 	lxr := lexis.Lexer{}
 	lxr.Add("There is no greater agony than bearing a untold story inside you.")
 
@@ -35,7 +36,7 @@ func TestIndefiniteArticlesTranslatingSample1(t *testing.T) {
 	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
-func TestIndefiniteArticlesTranslatingSample2(t *testing.T) {
+func TestIndefiniteArticlesTranslating2(t *testing.T) {
 	lxr := lexis.Lexer{}
 	lxr.Add("call an (people) For Real")
 
@@ -57,7 +58,7 @@ func TestIndefiniteArticlesTranslatingSample2(t *testing.T) {
 	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
-func TestIndefiniteArticlesTranslatingSample3(t *testing.T) {
+func TestIndefiniteArticlesTranslating3(t *testing.T) {
 	lxr := lexis.Lexer{}
 	lxr.Add("A apple fell from a old tree where a honest man saw an unicorn and an hourglass near a university, an elephant, and a historic event.")
 
@@ -99,4 +100,116 @@ func TestIndefiniteArticlesTranslatingSample3(t *testing.T) {
 		Got: lxr.Lexemes.Elements,
 	}
 	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
+
+func TestSample1(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("it (cap) was the best of times, it was the worst of times (up) , it was the age of wisdom, it was the age of foolishness (cap, 6) , it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of darkness, it was the spring of hope, IT WAS THE (low, 3) winter of despair.")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"It was the best of times, it was the worst of TIMES, it was the age of wisdom, It Was The Age Of Foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of darkness, it was the spring of hope, it was the winter of despair."},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample2(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("Simply add 42 (hex) and 10 (bin) and you will see the result is 68.")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"Simply add 66 and 2 and you will see the result is 68."},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample3(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("There is no greater agony than bearing a untold story inside you.")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"There is no greater agony than bearing an untold story inside you."},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample4(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("Punctuation tests are ... kinda boring ,what do you think ?")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"Punctuation tests are... kinda boring, what do you think?"},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample5(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("call an (people) For Real")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"call a (people) For Real"},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample6(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("call an (people) For Real")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"call a (people) For Real"},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample7(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("A apple fell from a old tree where a honest man saw an unicorn and an hourglass near a university, an elephant, and a historic event.")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"An apple fell from an old tree where an honest man saw an unicorn and an hourglass near an university, an elephant, and an historic event."},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
 }

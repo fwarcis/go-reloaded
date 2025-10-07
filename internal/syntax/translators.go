@@ -39,7 +39,7 @@ func ToText(lexemes lexis.Lexemes) string {
 			break
 		}
 
-		if l.Kind == lexis.PWORD_PUNCT_L || l.Kind == lexis.WORD_L && lexemes.Elements[i+1].Kind != lexis.PWORD_PUNCT_L {
+		if l.Kind == lexis.PWORD_PUNCT_L && lexemes.Elements[i+1].Kind != lexis.PWORD_PUNCT_L || (l.Kind == lexis.WORD_L || l.Kind == lexis.ARTICLE_L) && lexemes.Elements[i+1].Kind != lexis.PWORD_PUNCT_L {
 			res += " "
 		}
 	}
