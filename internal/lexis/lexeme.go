@@ -8,6 +8,7 @@ type Lexemes = collections.Collection[Lexeme]
 
 const (
 	WORD_L        = "word"
+	ARTICLE_L     = "article"
 	PWORD_PUNCT_L = "punctuation close to previous word"
 	NWORD_PUNCT_L = "punctuation close to next word"
 	MOD_L         = "mod"
@@ -28,22 +29,32 @@ func separateByStopRune(text string) Lexemes {
 		if !isStopRune(r) {
 			lexeme.Content += string(r)
 		} else if isStopRune(r) && lexeme.Content != "" {
-			lexeme.Kind = WORD_L
-			lexemes.Append(lexeme)
-			lexeme = Lexeme{}
+			appendLemexe(&lexemes, &lexeme)
 		}
 
-		if isStopRune(r) && r != ' ' && _PWORD_PUNCTS.Contains(string(r)) {
-			lexemes.Append(Lexeme{Content: string(r), Kind: PWORD_PUNCT_L})
-		} else if isStopRune(r) && r != ' ' && _NWORD_PUNCTS.Contains(string(r)) {
-			lexemes.Append(Lexeme{Content: string(r), Kind: NWORD_PUNCT_L})
+		if isStopRune(r) && r != ' ' {
+			if _PWORD_PUNCTS.Contains(string(r)) {
+				lexemes.Append(Lexeme{Content: string(r), Kind: PWORD_PUNCT_L})
+			} else if _NWORD_PUNCTS.Contains(string(r)) {
+				lexemes.Append(Lexeme{Content: string(r), Kind: NWORD_PUNCT_L})
+			}
 		}
 
-		if ends(i, runes) && lexeme.Content != "" {
-			lexeme.Kind = WORD_L
-			lexemes.Append(lexeme)
+		if i+1 == len(runes) && lexeme.Content != "" {
+			appendLemexe(&lexemes, &lexeme)
 		}
 	}
 
 	return lexemes
+}
+
+func appendLemexe(lexemes *Lexemes, lexeme *Lexeme) {
+	if _ARTICLES.Contains(lexeme.Content) {
+		lexeme.Kind = ARTICLE_L
+	} else {
+		lexeme.Kind = WORD_L
+	}
+
+	lexemes.Append(*lexeme)
+	*lexeme = Lexeme{}
 }

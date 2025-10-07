@@ -8,7 +8,7 @@ import (
 	"go-reloaded/pkg/tests"
 )
 
-func TestSingleWords(t *testing.T) {
+func TestSingleArticleAndWords(t *testing.T) {
 	lxr := Lexer{}
 	lxr.Add("a")
 	lxr.Add("word")
@@ -18,7 +18,7 @@ func TestSingleWords(t *testing.T) {
 	test := tests.Test[Lexeme]{
 		T: t,
 		Expected: []Lexeme{
-			{Content: "a", Kind: WORD_L},
+			{Content: "a", Kind: ARTICLE_L},
 			{Content: "word", Kind: WORD_L},
 			{Content: "single", Kind: WORD_L},
 			{Content: "YAS", Kind: WORD_L},
@@ -66,18 +66,18 @@ func TestWordsWithSpaces(t *testing.T) {
 	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
-func TestWordsWithPunctuationsAndSpaces(t *testing.T) {
+func TestArticleAndWordsWithPunctuationsAndSpaces(t *testing.T) {
 	lxr := Lexer{}
 	lxr.Add("   a abc Abc ABC a. abc. Abc. ABC. a.c A.c a.C A.C a,c A,c a,C A,C ab.de Ab.de ab.De aB.de aB.De AB.DE    ")
 
 	test := tests.Test[Lexeme]{
 		T: t,
 		Expected: []Lexeme{
-			{Content: "a", Kind: WORD_L},
+			{Content: "a", Kind: ARTICLE_L},
 			{Content: "abc", Kind: WORD_L},
 			{Content: "Abc", Kind: WORD_L},
 			{Content: "ABC", Kind: WORD_L},
-			{Content: "a", Kind: WORD_L},
+			{Content: "a", Kind: ARTICLE_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: "abc", Kind: WORD_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
@@ -85,25 +85,25 @@ func TestWordsWithPunctuationsAndSpaces(t *testing.T) {
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: "ABC", Kind: WORD_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
-			{Content: "a", Kind: WORD_L},
+			{Content: "a", Kind: ARTICLE_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: "c", Kind: WORD_L},
 			{Content: "A", Kind: WORD_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: "c", Kind: WORD_L},
-			{Content: "a", Kind: WORD_L},
+			{Content: "a", Kind: ARTICLE_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: "C", Kind: WORD_L},
 			{Content: "A", Kind: WORD_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: "C", Kind: WORD_L},
-			{Content: "a", Kind: WORD_L},
+			{Content: "a", Kind: ARTICLE_L},
 			{Content: ",", Kind: PWORD_PUNCT_L},
 			{Content: "c", Kind: WORD_L},
 			{Content: "A", Kind: WORD_L},
 			{Content: ",", Kind: PWORD_PUNCT_L},
 			{Content: "c", Kind: WORD_L},
-			{Content: "a", Kind: WORD_L},
+			{Content: "a", Kind: ARTICLE_L},
 			{Content: ",", Kind: PWORD_PUNCT_L},
 			{Content: "C", Kind: WORD_L},
 			{Content: "A", Kind: WORD_L},

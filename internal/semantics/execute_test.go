@@ -137,7 +137,7 @@ func TestSample3(t *testing.T) {
 			{Content: "agony", Kind: lexis.WORD_L},
 			{Content: "than", Kind: lexis.WORD_L},
 			{Content: "bearing", Kind: lexis.WORD_L},
-			{Content: "a", Kind: lexis.WORD_L},
+			{Content: "a", Kind: lexis.ARTICLE_L},
 			{Content: "untold", Kind: lexis.WORD_L},
 			{Content: "story", Kind: lexis.WORD_L},
 			{Content: "inside", Kind: lexis.WORD_L},
@@ -188,7 +188,7 @@ func TestSample5(t *testing.T) {
 		T: t,
 		Expected: []lexis.Lexeme{
 			{Content: "call", Kind: lexis.WORD_L},
-			{Content: "an", Kind: lexis.WORD_L},
+			{Content: "an", Kind: lexis.ARTICLE_L},
 			{Content: "(", Kind: lexis.NWORD_PUNCT_L},
 			{Content: "people", Kind: lexis.WORD_L},
 			{Content: ")", Kind: lexis.PWORD_PUNCT_L},
