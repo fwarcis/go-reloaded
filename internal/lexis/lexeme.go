@@ -34,9 +34,9 @@ func separateByStopRune(text string) Lexemes {
 		}
 
 		if isStopRune(r) && r != ' ' {
-			if _PWORD_PUNCTS.Contains(string(r)) || isClosingQuotationMark(r, single_quote_puncts) {
+			if isPrevWordPunctNotQuotation(r) || isClosingQuotationMark(r, single_quote_puncts) {
 				lexemes.Append(Lexeme{Content: string(r), Kind: PWORD_PUNCT_L})
-			} else if _NWORD_PUNCTS.Contains(string(r)) || isOpeningQuotationMark(r, single_quote_puncts) {
+			} else if isNextWordPunctNotQuotation(r) || isOpeningQuotationMark(r, single_quote_puncts) {
 				lexemes.Append(Lexeme{Content: string(r), Kind: NWORD_PUNCT_L})
 			}
 
@@ -70,4 +70,12 @@ func isOpeningQuotationMark(r rune, counter int) bool {
 
 func isClosingQuotationMark(r rune, counter int) bool {
 	return _QUOTE_PUNCTS.Contains(string(r)) && counter%2 == 1
+}
+
+func isPrevWordPunctNotQuotation(r rune) bool {
+	return _PWORD_PUNCTS.Contains(string(r)) && !_QUOTE_PUNCTS.Contains(string(r))
+}
+
+func isNextWordPunctNotQuotation(r rune) bool {
+	return _NWORD_PUNCTS.Contains(string(r)) && !_QUOTE_PUNCTS.Contains(string(r))
 }

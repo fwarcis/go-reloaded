@@ -31,7 +31,6 @@ func CorrectArticles(lexemes *lexis.Lexemes) {
 
 func ToText(lexemes lexis.Lexemes) string {
 	res := ""
-	isOpeningQuotationMark := true
 
 	for i, current := range lexemes.Elements {
 		res += current.Content
@@ -42,7 +41,7 @@ func ToText(lexemes lexis.Lexemes) string {
 
 		next := lexemes.Elements[i+1]
 
-		if spaceNeeded(current, next, isOpeningQuotationMark) {
+		if spaceNeeded(current, next) {
 			res += " "
 		}
 	}
@@ -50,7 +49,7 @@ func ToText(lexemes lexis.Lexemes) string {
 	return res
 }
 
-func spaceNeeded(current, next lexis.Lexeme, isOpeningQuotationMark bool) bool {
+func spaceNeeded(current, next lexis.Lexeme) bool {
 	return isWordsAndArticlesVariations(current, next) ||
 		isPrevWordPunctAndArticle(current, next) ||
 		isPrevWordPunctAndWord(current, next) ||
