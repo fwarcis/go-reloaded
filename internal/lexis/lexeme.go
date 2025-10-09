@@ -14,12 +14,6 @@ const (
 	MOD_L         = "mod"
 )
 
-type Lexeme struct {
-	Content  string
-	Kind     string
-	Modifier Modifier
-}
-
 func separateByStopRune(text string) Lexemes {
 	runes := []rune(text)
 	lexeme := Lexeme{}
@@ -51,6 +45,12 @@ func separateByStopRune(text string) Lexemes {
 	}
 
 	return lexemes
+}
+
+type Lexeme struct {
+	Content  string
+	Kind     string
+	Modifier Modifier
 }
 
 func appendLemexe(lexemes *Lexemes, lexeme *Lexeme) {
