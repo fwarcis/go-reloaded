@@ -7,12 +7,11 @@ import (
 type Lexemes = collections.Collection[Lexeme]
 
 const (
-	WORD_L         = "word"
-	ARTICLE_L      = "article"
-	PWORD_PUNCT_L  = "punctuation close to previous word"
-	QUOTE_PUNCTS_L = "quotation mark"
-	NWORD_PUNCT_L  = "punctuation close to next word"
-	MOD_L          = "mod"
+	WORD_L        = "word"
+	ARTICLE_L     = "article"
+	PWORD_PUNCT_L = "punctuation close to previous word"
+	NWORD_PUNCT_L = "punctuation close to next word"
+	MOD_L         = "mod"
 )
 
 type Lexeme struct {
@@ -25,6 +24,7 @@ func separateByStopRune(text string) Lexemes {
 	runes := []rune(text)
 	lexeme := Lexeme{}
 	lexemes := Lexemes{}
+	single_quote_puncts := 0
 
 	for i, r := range runes {
 		if !isStopRune(r) {
@@ -34,12 +34,14 @@ func separateByStopRune(text string) Lexemes {
 		}
 
 		if isStopRune(r) && r != ' ' {
-			if _PWORD_PUNCTS.Contains(string(r)) {
+			if _PWORD_PUNCTS.Contains(string(r)) || isClosingQuotationMark(r, single_quote_puncts) {
 				lexemes.Append(Lexeme{Content: string(r), Kind: PWORD_PUNCT_L})
-			} else if _NWORD_PUNCTS.Contains(string(r)) {
+			} else if _NWORD_PUNCTS.Contains(string(r)) || isOpeningQuotationMark(r, single_quote_puncts) {
 				lexemes.Append(Lexeme{Content: string(r), Kind: NWORD_PUNCT_L})
-			} else if _QUOTE_PUNCTS.Contains(string(r)) {
-				lexemes.Append(Lexeme{Content: string(r), Kind: QUOTE_PUNCTS_L})
+			}
+
+			if r == '\'' {
+				single_quote_puncts++
 			}
 		}
 
@@ -60,4 +62,12 @@ func appendLemexe(lexemes *Lexemes, lexeme *Lexeme) {
 
 	lexemes.Append(*lexeme)
 	*lexeme = Lexeme{}
+}
+
+func isOpeningQuotationMark(r rune, counter int) bool {
+	return _QUOTE_PUNCTS.Contains(string(r)) && counter%2 == 0
+}
+
+func isClosingQuotationMark(r rune, counter int) bool {
+	return _QUOTE_PUNCTS.Contains(string(r)) && counter%2 == 1
 }

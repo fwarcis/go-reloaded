@@ -17,6 +17,6 @@ var (
 	_PWORD_PUNCTS = collections.NewCollection(".", ",", "!", "?", ":", ";", ")")
 	_NWORD_PUNCTS = collections.NewCollection("(")
 	_QUOTE_PUNCTS = collections.NewCollection("'")
-	_PUNCTS       = _PWORD_PUNCTS.Concat(_NWORD_PUNCTS, _QUOTE_PUNCTS)
+	_PUNCTS       = _PWORD_PUNCTS.Concat(_NWORD_PUNCTS)
 	_ARTICLES     = collections.NewCollection("a", "an", "the")
 )

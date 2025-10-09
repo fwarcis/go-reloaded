@@ -31,7 +31,7 @@ func CorrectArticles(lexemes *lexis.Lexemes) {
 
 func ToText(lexemes lexis.Lexemes) string {
 	res := ""
-	isOpeningQuotationMark := false
+	isOpeningQuotationMark := true
 
 	for i, current := range lexemes.Elements {
 		res += current.Content
@@ -41,19 +41,10 @@ func ToText(lexemes lexis.Lexemes) string {
 		}
 
 		next := lexemes.Elements[i+1]
-		if !isOpeningQuotationMark && next.Kind == lexis.QUOTE_PUNCTS_L {
-			isOpeningQuotationMark = true
-		}
 
 		if spaceNeeded(current, next, isOpeningQuotationMark) {
 			res += " "
 		}
-
-		// if l.Kind == lexis.QUOTE_PUNCTS_L && quotation_mark_counter == 0 {
-		// 	quotation_mark_counter++
-		// } else if quotation_mark_counter == 1 {
-		// 	quotation_mark_counter = 0
-		// }
 	}
 
 	return res
@@ -65,8 +56,7 @@ func spaceNeeded(current, next lexis.Lexeme, isOpeningQuotationMark bool) bool {
 		isPrevWordPunctAndWord(current, next) ||
 		isArticleAndNextWordPunct(current, next) ||
 		isWordAndNextWordPunct(current, next) ||
-		isPrevWordPunctAndNextWordPunct(current, next) ||
-		isPrevWordPunctAndQuoteMark(current, next) && isOpeningQuotationMark
+		isPrevWordPunctAndNextWordPunct(current, next)
 }
 
 func isWordsAndArticlesVariations(current, next lexis.Lexeme) bool {
@@ -94,8 +84,4 @@ func isPrevWordPunctAndArticle(current, next lexis.Lexeme) bool {
 
 func isArticleAndNextWordPunct(current, next lexis.Lexeme) bool {
 	return current.Kind == lexis.ARTICLE_L && next.Kind == lexis.NWORD_PUNCT_L
-}
-
-func isPrevWordPunctAndQuoteMark(current, next lexis.Lexeme) bool {
-	return current.Kind == lexis.PWORD_PUNCT_L && next.Kind == lexis.QUOTE_PUNCTS_L
 }
