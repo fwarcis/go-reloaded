@@ -213,3 +213,35 @@ func TestSample7(t *testing.T) {
 	}
 	test.Check(test.Expected[0] == test.Got[0])
 }
+
+func TestSample8(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("I am exactly how they describe me: ' awesome '.")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"I am exactly how they describe me: 'awesome'."},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample9(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("As Elton John said:'I am the most well-known homosexual in the world '.")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"As Elton John said: 'I am the most well-known homosexual in the world'."},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}

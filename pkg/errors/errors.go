@@ -2,13 +2,13 @@ package errors
 
 import "fmt"
 
-func Check(e error) {
+func PanicOnErr(e error) {
 	if e != nil {
 		panic(e.Error())
 	}
 }
 
-func Print(e error) {
+func PrintOnErr(e error) {
 	if e != nil {
 		fmt.Println(e.Error())
 	}

@@ -40,8 +40,8 @@ func capitilize(s string) string {
 
 func dec(base int) Modify {
 	return func(s string) string {
-		decimal, e := strconv.ParseInt(s, base, 64)
-		errors.Check(e)
+		decimal, err := strconv.ParseInt(s, base, 64)
+		errors.PanicOnErr(err)
 		return fmt.Sprintf("%d", decimal)
 	}
 }

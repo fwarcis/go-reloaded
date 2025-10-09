@@ -24,7 +24,7 @@ func (r *LineReader) Next() string {
 		return ""
 	}
 
-	errors.Check(r.scanner.Err())
+	errors.PanicOnErr(r.scanner.Err())
 
 	return r.scanner.Text()
 }

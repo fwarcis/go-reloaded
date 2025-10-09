@@ -149,9 +149,11 @@ func TestSample3(t *testing.T) {
 	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
-func TestSample4(t *testing.T) {
+func TestSample4andAnother(t *testing.T) {
 	lxr := lexis.Lexer{}
 	lxr.Add("Punctuation tests are ... kinda boring ,what do you think ?")
+	lxr.Add("I am exactly how they describe me: ' awesome '.")
+	lxr.Add("As Elton John said:'I am the most well-known homosexual in the world '")
 
 	Execute(&lxr.Lexemes)
 
@@ -172,6 +174,34 @@ func TestSample4(t *testing.T) {
 			{Content: "you", Kind: lexis.WORD_L},
 			{Content: "think", Kind: lexis.WORD_L},
 			{Content: "?", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "I", Kind: lexis.WORD_L},
+			{Content: "am", Kind: lexis.WORD_L},
+			{Content: "exactly", Kind: lexis.WORD_L},
+			{Content: "how", Kind: lexis.WORD_L},
+			{Content: "they", Kind: lexis.WORD_L},
+			{Content: "describe", Kind: lexis.WORD_L},
+			{Content: "me", Kind: lexis.WORD_L},
+			{Content: ":", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "'", Kind: lexis.QUOTE_PUNCTS_L},
+			{Content: "awesome", Kind: lexis.WORD_L},
+			{Content: "'", Kind: lexis.QUOTE_PUNCTS_L},
+			{Content: ".", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "As", Kind: lexis.WORD_L},
+			{Content: "Elton", Kind: lexis.WORD_L},
+			{Content: "John", Kind: lexis.WORD_L},
+			{Content: "said", Kind: lexis.WORD_L},
+			{Content: ":", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "'", Kind: lexis.QUOTE_PUNCTS_L},
+			{Content: "I", Kind: lexis.WORD_L},
+			{Content: "am", Kind: lexis.WORD_L},
+			{Content: "the", Kind: lexis.ARTICLE_L},
+			{Content: "most", Kind: lexis.WORD_L},
+			{Content: "well-known", Kind: lexis.WORD_L},
+			{Content: "homosexual", Kind: lexis.WORD_L},
+			{Content: "in", Kind: lexis.WORD_L},
+			{Content: "the", Kind: lexis.ARTICLE_L},
+			{Content: "world", Kind: lexis.WORD_L},
+			{Content: "'", Kind: lexis.QUOTE_PUNCTS_L},
 		},
 		Got: lxr.Lexemes.Elements,
 	}

@@ -12,41 +12,43 @@ import (
 )
 
 func main() {
+	neededArgsPassed := true
 	if len(os.Args) != 3 {
-		fmt.Println("Args number must be 3")
-		return
+		fmt.Println("usage: <input_filepath> <output_filepath>")
+		neededArgsPassed = false
 	}
 
-	inputPath := os.Args[1]
-	_, inputErr := os.Stat(inputPath)
-	errors.Print(inputErr)
-
-	outputPath := os.Args[2]
-	_, outputErr := os.Stat(outputPath)
-	errors.Print(outputErr)
-
-	if inputErr != nil || outputErr != nil || len(os.Args) != 3 {
-		return
+	var input *os.File = nil
+	var inputErr error = nil
+	if len(os.Args) > 1 {
+		input, inputErr = os.Open(os.Args[1])
 	}
-
-	input, e := os.Open(inputPath)
-	errors.Check(e)
+	errors.PrintOnErr(inputErr)
 	defer input.Close()
 
-	reader := files.NewLineReader(input)
-	output, e := os.Create(outputPath)
-	errors.Check(e)
+	var output *os.File = nil
+	var outputErr error = nil
+	if len(os.Args) > 2 {
+		output, outputErr = os.OpenFile(os.Args[2], os.O_WRONLY|os.O_TRUNC, os.ModeAppend)
+	}
+	errors.PrintOnErr(outputErr)
 	defer output.Close()
 
+	if inputErr != nil || outputErr != nil || !neededArgsPassed {
+		return
+	}
+
+	reader := files.NewLineReader(input)
 	lexer := lexis.Lexer{}
 	for text := reader.Next(); text != ""; text = reader.Next() {
 		lexer.Add(text)
 		semantics.Execute(&lexer.Lexemes)
 		syntax.CorrectArticles(&lexer.Lexemes)
-		handled := syntax.ToText(lexer.Lexemes)
+		handledText := syntax.ToText(lexer.Lexemes)
 
 		lexer.Clear()
 
-		output.WriteString(handled + "\n")
+		_, err := output.WriteString(handledText + "\n")
+		errors.PrintOnErr(err)
 	}
 }

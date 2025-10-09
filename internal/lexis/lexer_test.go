@@ -66,6 +66,48 @@ func TestWordsWithSpaces(t *testing.T) {
 	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
+func TestSentensesWithSingleQuotes(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("I am exactly how they describe me: ' awesome '.")
+	lxr.Add("As Elton John said:'I am the most well-known homosexual in the world '")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "I", Kind: WORD_L},
+			{Content: "am", Kind: WORD_L},
+			{Content: "exactly", Kind: WORD_L},
+			{Content: "how", Kind: WORD_L},
+			{Content: "they", Kind: WORD_L},
+			{Content: "describe", Kind: WORD_L},
+			{Content: "me", Kind: WORD_L},
+			{Content: ":", Kind: PWORD_PUNCT_L},
+			{Content: "'", Kind: QUOTE_PUNCTS_L},
+			{Content: "awesome", Kind: WORD_L},
+			{Content: "'", Kind: QUOTE_PUNCTS_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: "As", Kind: WORD_L},
+			{Content: "Elton", Kind: WORD_L},
+			{Content: "John", Kind: WORD_L},
+			{Content: "said", Kind: WORD_L},
+			{Content: ":", Kind: PWORD_PUNCT_L},
+			{Content: "'", Kind: QUOTE_PUNCTS_L},
+			{Content: "I", Kind: WORD_L},
+			{Content: "am", Kind: WORD_L},
+			{Content: "the", Kind: ARTICLE_L},
+			{Content: "most", Kind: WORD_L},
+			{Content: "well-known", Kind: WORD_L},
+			{Content: "homosexual", Kind: WORD_L},
+			{Content: "in", Kind: WORD_L},
+			{Content: "the", Kind: ARTICLE_L},
+			{Content: "world", Kind: WORD_L},
+			{Content: "'", Kind: QUOTE_PUNCTS_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
+
 func TestArticleAndWordsWithPunctuationsAndSpaces(t *testing.T) {
 	lxr := Lexer{}
 	lxr.Add("   a abc Abc ABC a. abc. Abc. ABC. a.c A.c a.C A.C a,c A,c a,C A,C ab.de Ab.de ab.De aB.de aB.De AB.DE    ")
