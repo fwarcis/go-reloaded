@@ -19,6 +19,7 @@ func separateByStopRune(text string) Lexemes {
 	lexeme := Lexeme{}
 	lexemes := Lexemes{}
 	single_quote_puncts := 0
+	double_quote_puncts := 0
 
 	for i, r := range runes {
 		if !isStopRune(r) {
@@ -28,14 +29,20 @@ func separateByStopRune(text string) Lexemes {
 		}
 
 		if isStopRune(r) && r != ' ' {
-			if isPrevWordPunctNotQuotation(r) || isClosingQuotationMark(r, single_quote_puncts) {
+			if isPrevWordPunctNotQuotation(r) ||
+				isClosingQuotationMark(r, single_quote_puncts) ||
+				isClosingQuotationMark(r, double_quote_puncts) {
 				lexemes.Append(Lexeme{Content: string(r), Kind: PWORD_PUNCT_L})
-			} else if isNextWordPunctNotQuotation(r) || isOpeningQuotationMark(r, single_quote_puncts) {
+			} else if isNextWordPunctNotQuotation(r) ||
+				isOpeningQuotationMark(r, single_quote_puncts) ||
+				isOpeningQuotationMark(r, double_quote_puncts) {
 				lexemes.Append(Lexeme{Content: string(r), Kind: NWORD_PUNCT_L})
 			}
 
 			if r == '\'' {
 				single_quote_puncts++
+			} else if r == '"' {
+				double_quote_puncts++
 			}
 		}
 

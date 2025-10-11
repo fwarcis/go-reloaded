@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"os"
 
@@ -8,7 +9,6 @@ import (
 	"go-reloaded/internal/semantics"
 	"go-reloaded/internal/syntax"
 	"go-reloaded/pkg/errors"
-	"go-reloaded/pkg/files"
 )
 
 func main() {
@@ -38,10 +38,14 @@ func main() {
 		return
 	}
 
-	reader := files.NewLineReader(input)
+	scanner := bufio.NewScanner(input)
 	lexer := lexis.Lexer{}
-	for text := reader.Next(); text != ""; text = reader.Next() {
-		lexer.Add(text)
+	for scanner.Scan() {
+		if scanner.Text() == "" {
+			continue
+		}
+
+		lexer.Add(scanner.Text())
 		semantics.Execute(&lexer.Lexemes)
 		syntax.CorrectArticles(&lexer.Lexemes)
 		handledText := syntax.ToText(lexer.Lexemes)
