@@ -6,17 +6,16 @@ import (
 	"strings"
 
 	"go-reloaded/internal/lexis"
-	"go-reloaded/pkg/errors"
 )
 
-type Modify = func(string) string
+type Modify = func(string) (string, error)
 
 func choose(kind string) Modify {
 	switch kind {
 	case lexis.UP:
-		return strings.ToUpper
+		return toUpper
 	case lexis.LOW:
-		return strings.ToLower
+		return toLower
 	case lexis.CAP:
 		return capitilize
 	case lexis.BIN:
@@ -28,20 +27,27 @@ func choose(kind string) Modify {
 	panic(fmt.Sprintf("Unknown kind %s", kind))
 }
 
-func capitilize(s string) string {
+func toUpper(s string) (string, error) {
+	return strings.ToUpper(s), nil
+}
+
+func toLower(s string) (string, error) {
+	return strings.ToLower(s), nil
+}
+
+func capitilize(s string) (string, error) {
 	if len(s) == 0 {
-		return ""
+		return "", nil
 	}
 
 	runes := []rune(s)
 	first := string(runes[0])
-	return strings.ToUpper(first) + string(runes[1:])
+	return strings.ToUpper(first) + string(runes[1:]), nil
 }
 
 func dec(base int) Modify {
-	return func(s string) string {
-		decimal, err := strconv.ParseInt(s, base, 64)
-		errors.PanicOnErr(err)
-		return fmt.Sprintf("%d", decimal)
+	return func(s string) (string, error) {
+		decimal, err := strconv.ParseInt(s, base, 32)
+		return fmt.Sprintf("%d", decimal), err
 	}
 }

@@ -19,4 +19,5 @@ var (
 	_QUOTE_PUNCTS = collections.NewCollection("'", "\"")
 	_PUNCTS       = _PWORD_PUNCTS.Concat(_NWORD_PUNCTS, _QUOTE_PUNCTS)
 	_ARTICLES     = collections.NewCollection("a", "an", "the")
+	_CONJUCTIONS  = collections.NewCollection("or", "and")
 )

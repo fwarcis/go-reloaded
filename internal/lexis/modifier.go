@@ -9,7 +9,7 @@ import (
 
 type Modifier struct {
 	Kind   string
-	ToTurn int
+	ToTurn uint
 }
 
 const (
@@ -24,8 +24,13 @@ const (
 )
 
 const (
-	_MOD_R   = "MOD_RUNE"
-	_DIGIT_R = "DIGIT_RUNE"
+	_MOD_R      = "MOD_RUNE"
+	_NEG_SIGN_R = "SIGN_RUNE"
+	_DIGIT_R    = "DIGIT_RUNE"
+)
+
+const (
+	TO_TURN_LIM = 9999999
 )
 
 func modWithoutNum(content string) *Modifier {
@@ -54,6 +59,7 @@ func modWithNum(content string) *Modifier {
 	runes := []rune(content)
 	expected := collections.NewCollection(_LPAREN_R)
 	mod := &Modifier{}
+	negative := false
 
 	for i, r := range content {
 		if expected.Contains(_LPAREN_R) && r == '(' {
@@ -62,10 +68,20 @@ func modWithNum(content string) *Modifier {
 			mod.Kind += kind(string(r))
 			expected = collections.NewCollection(_MOD_R, _COMMA_R)
 		} else if expected.Contains(_COMMA_R) && r == ',' && isValidKind(mod.Kind) && i+1 != len(runes) {
-			expected = collections.NewCollection(_DIGIT_R)
+			expected = collections.NewCollection(_NEG_SIGN_R, _DIGIT_R)
+		} else if expected.Contains(_NEG_SIGN_R) && r == '-' && i+1 != len(runes) {
+			negative = true
+			expected = collections.NewCollection(_DIGIT_R, _RPAREN_R)
 		} else if expected.Contains(_DIGIT_R) && unicode.IsDigit(r) && i+1 != len(runes) {
-			digit := int(r - '0')
-			mod.ToTurn = mod.ToTurn*10 + digit
+			if negative {
+				mod.ToTurn = 0
+				continue
+			}
+
+			digit := uint(r - '0')
+			if mod.ToTurn <= TO_TURN_LIM {
+				mod.ToTurn = mod.ToTurn*10 + digit
+			}
 			expected = collections.NewCollection(_DIGIT_R, _RPAREN_R)
 		} else if expected.Contains(_DIGIT_R) && expected.Contains(_RPAREN_R) && r == ')' && isValidKind(mod.Kind) && i+1 == len(runes) {
 			expected = collections.NewCollection[string]()

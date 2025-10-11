@@ -196,7 +196,7 @@ func TestModifiersWithoutNumber(t *testing.T) {
 func TestModifiersWithNumber(t *testing.T) {
 	lxr := Lexer{}
 	expected := collections.NewCollection[Lexeme]()
-	nums := []int{0, 1, 2, 3, 10, 11, 123}
+	nums := []uint{0, 1, 2, 3, 10, 11, 123}
 
 	for _, kind := range _MODS.Elements {
 		for _, n := range nums {
@@ -291,4 +291,186 @@ func TestWordsWithModifiers(t *testing.T) {
 		Got: lxr.Lexemes.Elements,
 	}
 	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
+
+func TestSample10(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("a APPLE a APPLE")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "a", Kind: ARTICLE_L},
+			{Content: "APPLE", Kind: WORD_L},
+			{Content: "a", Kind: ARTICLE_L},
+			{Content: "APPLE", Kind: WORD_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample11(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("A APPLE AN APPLE")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "A", Kind: ARTICLE_L},
+			{Content: "APPLE", Kind: WORD_L},
+			{Content: "AN", Kind: ARTICLE_L},
+			{Content: "APPLE", Kind: WORD_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample12(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("An cat A cat")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "An", Kind: ARTICLE_L},
+			{Content: "cat", Kind: WORD_L},
+			{Content: "A", Kind: ARTICLE_L},
+			{Content: "cat", Kind: WORD_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample13(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("aN CAT a CAT")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "aN", Kind: ARTICLE_L},
+			{Content: "CAT", Kind: WORD_L},
+			{Content: "a", Kind: ARTICLE_L},
+			{Content: "CAT", Kind: WORD_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample14(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("AN CAT A CAT")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "AN", Kind: ARTICLE_L},
+			{Content: "CAT", Kind: WORD_L},
+			{Content: "A", Kind: ARTICLE_L},
+			{Content: "CAT", Kind: WORD_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestModLimitOverflow(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("ONE, ONE, THREE... (low, 9999999999999999999)")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "ONE", Kind: WORD_L},
+			{Content: ",", Kind: PWORD_PUNCT_L},
+			{Content: "ONE", Kind: WORD_L},
+			{Content: ",", Kind: PWORD_PUNCT_L},
+			{Content: "THREE", Kind: WORD_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: "(low, 9999999999999999999)", Kind: WORD_L, Modifier: Modifier{Kind: LOW, ToTurn: TO_TURN_LIM}},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestModNegativeNum(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("ONE, ONE, THREE... (low, -9999999999999999999)")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "ONE", Kind: WORD_L},
+			{Content: ",", Kind: PWORD_PUNCT_L},
+			{Content: "ONE", Kind: WORD_L},
+			{Content: ",", Kind: PWORD_PUNCT_L},
+			{Content: "THREE", Kind: WORD_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: "(low, -9999999999999999999)", Kind: WORD_L, Modifier: Modifier{Kind: LOW, ToTurn: 0}},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestModZeroNums(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("ONE, ONE, THREE... (low, 00000)")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "ONE", Kind: WORD_L},
+			{Content: ",", Kind: PWORD_PUNCT_L},
+			{Content: "ONE", Kind: WORD_L},
+			{Content: ",", Kind: PWORD_PUNCT_L},
+			{Content: "THREE", Kind: WORD_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: "(low, 00000)", Kind: WORD_L, Modifier: Modifier{Kind: LOW, ToTurn: 0}},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestHexInvalidOperand(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("abg(hex)")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "abg", Kind: WORD_L},
+			{Content: "(hex)", Kind: WORD_L, Modifier: Modifier{Kind: HEX, ToTurn: 1}},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestAndHelperWord(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("a and b")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "a", Kind: ARTICLE_L},
+			{Content: "and", Kind: CONJUCTION_L},
+			{Content: "b", Kind: WORD_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
 }

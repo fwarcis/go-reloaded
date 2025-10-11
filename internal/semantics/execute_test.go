@@ -104,9 +104,9 @@ func TestSample2(t *testing.T) {
 			{Content: "Simply", Kind: lexis.WORD_L},
 			{Content: "add", Kind: lexis.WORD_L},
 			{Content: "66", Kind: lexis.WORD_L},
-			{Content: "and", Kind: lexis.WORD_L},
+			{Content: "and", Kind: lexis.CONJUCTION_L},
 			{Content: "2", Kind: lexis.WORD_L},
-			{Content: "and", Kind: lexis.WORD_L},
+			{Content: "and", Kind: lexis.CONJUCTION_L},
 			{Content: "you", Kind: lexis.WORD_L},
 			{Content: "will", Kind: lexis.WORD_L},
 			{Content: "see", Kind: lexis.WORD_L},
@@ -229,4 +229,22 @@ func TestSample5(t *testing.T) {
 		Got: lxr.Lexemes.Elements,
 	}
 	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
+
+func TestAndHelperWord(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("a and b")
+
+	Execute(&lxr.Lexemes)
+
+	test := tests.Test[lexis.Lexeme]{
+		T: t,
+		Expected: []lexis.Lexeme{
+			{Content: "a", Kind: lexis.WORD_L},
+			{Content: "and", Kind: lexis.CONJUCTION_L},
+			{Content: "b", Kind: lexis.WORD_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
 }

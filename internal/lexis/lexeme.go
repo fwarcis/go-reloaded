@@ -9,6 +9,7 @@ type Lexemes = collections.Collection[Lexeme]
 const (
 	WORD_L        = "word"
 	ARTICLE_L     = "article"
+	CONJUCTION_L  = "conjunction"
 	PWORD_PUNCT_L = "punctuation close to previous word"
 	NWORD_PUNCT_L = "punctuation close to next word"
 	MOD_L         = "mod"
@@ -25,7 +26,9 @@ func separateByStopRune(text string) Lexemes {
 		if !isStopRune(r) {
 			lexeme.Content += string(r)
 		} else if isStopRune(r) && lexeme.Content != "" {
-			appendLemexe(&lexemes, &lexeme)
+			setKind(&lexeme)
+			lexemes.Append(lexeme)
+			lexeme = Lexeme{}
 		}
 
 		if isStopRune(r) && r != ' ' {
@@ -47,7 +50,10 @@ func separateByStopRune(text string) Lexemes {
 		}
 
 		if i+1 == len(runes) && lexeme.Content != "" {
-			appendLemexe(&lexemes, &lexeme)
+			setKind(&lexeme)
+			lexemes.Append(lexeme)
+			lexeme = Lexeme{}
+
 		}
 	}
 
@@ -60,15 +66,14 @@ type Lexeme struct {
 	Modifier Modifier
 }
 
-func appendLemexe(lexemes *Lexemes, lexeme *Lexeme) {
+func setKind(lexeme *Lexeme) {
 	if ContainsInAnyForm(_ARTICLES, lexeme.Content) {
 		lexeme.Kind = ARTICLE_L
+	} else if ContainsInAnyForm(_CONJUCTIONS, lexeme.Content) {
+		lexeme.Kind = CONJUCTION_L
 	} else {
 		lexeme.Kind = WORD_L
 	}
-
-	lexemes.Append(*lexeme)
-	*lexeme = Lexeme{}
 }
 
 func isOpeningQuotationMark(r rune, counter int) bool {

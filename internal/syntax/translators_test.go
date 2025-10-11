@@ -81,7 +81,7 @@ func TestIndefiniteArticlesTranslating3(t *testing.T) {
 			{Content: "saw", Kind: lexis.WORD_L},
 			{Content: "an", Kind: lexis.ARTICLE_L},
 			{Content: "unicorn", Kind: lexis.WORD_L},
-			{Content: "and", Kind: lexis.WORD_L},
+			{Content: "and", Kind: lexis.CONJUCTION_L},
 			{Content: "an", Kind: lexis.ARTICLE_L},
 			{Content: "hourglass", Kind: lexis.WORD_L},
 			{Content: "near", Kind: lexis.WORD_L},
@@ -91,7 +91,7 @@ func TestIndefiniteArticlesTranslating3(t *testing.T) {
 			{Content: "an", Kind: lexis.ARTICLE_L},
 			{Content: "elephant", Kind: lexis.WORD_L},
 			{Content: ",", Kind: lexis.PWORD_PUNCT_L},
-			{Content: "and", Kind: lexis.WORD_L},
+			{Content: "and", Kind: lexis.CONJUCTION_L},
 			{Content: "an", Kind: lexis.ARTICLE_L},
 			{Content: "historic", Kind: lexis.WORD_L},
 			{Content: "event", Kind: lexis.WORD_L},
@@ -241,6 +241,86 @@ func TestSample9(t *testing.T) {
 	test := tests.Test[string]{
 		T:        t,
 		Expected: []string{"As Elton John said: 'I am the most well-known homosexual in the world'."},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample10(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("a APPLE a APPLE")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"an APPLE an APPLE"},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample11(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("A APPLE AN APPLE")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"AN APPLE AN APPLE"},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample12(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("An cat A cat")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"A cat A cat"},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample13(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("aN CAT a CAT")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"a CAT a CAT"},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}
+
+func TestSample14(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("AN CAT A CAT")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"A CAT A CAT"},
 		Got:      []string{text},
 	}
 	test.Check(test.Expected[0] == test.Got[0])

@@ -42,6 +42,8 @@ func main() {
 	lexer := lexis.Lexer{}
 	for scanner.Scan() {
 		if scanner.Text() == "" {
+			_, err := output.WriteString("\n")
+			errors.PrintOnErr(err)
 			continue
 		}
 

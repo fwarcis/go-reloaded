@@ -2,6 +2,7 @@ package syntax
 
 import (
 	"strings"
+	"unicode"
 
 	"go-reloaded/internal/lexis"
 )
@@ -19,9 +20,15 @@ func CorrectArticles(lexemes *lexis.Lexemes) {
 
 		lexemeFirstLetter := []rune(lexeme.Content)[0]
 		if article != nil && lexeme.Kind == lexis.WORD_L {
-			if strings.ToLower(article.Content) == "a" && _AN_TRIGGERS_R.Contains(lexemeFirstLetter) {
-				article.Content += "n"
-			} else if strings.ToLower(article.Content) == "an" && !_AN_TRIGGERS_R.Contains(lexemeFirstLetter) {
+			if strings.ToLower(article.Content) == "a" && _AN_TRIGGERS_R.Contains(unicode.ToLower(lexemeFirstLetter)) {
+				if article.Content == "a" {
+					article.Content = "an"
+				} else if article.Content == "A" && lexeme.Content == strings.ToUpper(lexeme.Content) {
+					article.Content += "N"
+				} else {
+					article.Content += "n"
+				}
+			} else if strings.ToLower(article.Content) == "an" && !_AN_TRIGGERS_R.Contains(unicode.ToLower(lexemeFirstLetter)) {
 				article.Content = article.Content[:1]
 			}
 			article = nil
@@ -51,18 +58,44 @@ func ToText(lexemes lexis.Lexemes) string {
 
 func spaceNeeded(current, next lexis.Lexeme) bool {
 	return isWordsAndArticlesVariations(current, next) ||
+		isWordAndConjuctionVariations(current, next) ||
+		isArticleAndConjuctionVariations(current, next) ||
 		isPrevWordPunctAndArticle(current, next) ||
 		isPrevWordPunctAndWord(current, next) ||
+		isPrevWordPunctAndConjuction(current, next) ||
 		isArticleAndNextWordPunct(current, next) ||
+		isPrevWordPunctAndNextWordPunct(current, next) ||
 		isWordAndNextWordPunct(current, next) ||
-		isPrevWordPunctAndNextWordPunct(current, next)
+		isConjuctions(current, next) ||
+		isArticles(current, next) ||
+		isWords(current, next)
+}
+
+func isWordAndConjuctionVariations(current, next lexis.Lexeme) bool {
+	return current.Kind == lexis.WORD_L && next.Kind == lexis.CONJUCTION_L ||
+		current.Kind == lexis.CONJUCTION_L && next.Kind == lexis.WORD_L
+}
+
+func isConjuctions(current, next lexis.Lexeme) bool {
+	return current.Kind == lexis.CONJUCTION_L && next.Kind == lexis.CONJUCTION_L
+}
+
+func isArticles(current, next lexis.Lexeme) bool {
+	return current.Kind == lexis.ARTICLE_L && next.Kind == lexis.ARTICLE_L
+}
+
+func isWords(current, next lexis.Lexeme) bool {
+	return current.Kind == lexis.WORD_L && next.Kind == lexis.ARTICLE_L
+}
+
+func isArticleAndConjuctionVariations(current, next lexis.Lexeme) bool {
+	return current.Kind == lexis.ARTICLE_L && next.Kind == lexis.CONJUCTION_L ||
+		current.Kind == lexis.CONJUCTION_L && next.Kind == lexis.ARTICLE_L
 }
 
 func isWordsAndArticlesVariations(current, next lexis.Lexeme) bool {
 	return current.Kind == lexis.WORD_L && next.Kind == lexis.WORD_L ||
-		current.Kind == lexis.ARTICLE_L && next.Kind == lexis.WORD_L ||
-		current.Kind == lexis.WORD_L && next.Kind == lexis.ARTICLE_L ||
-		current.Kind == lexis.ARTICLE_L && next.Kind == lexis.ARTICLE_L
+		current.Kind == lexis.ARTICLE_L && next.Kind == lexis.WORD_L
 }
 
 func isWordAndNextWordPunct(current, next lexis.Lexeme) bool {
@@ -75,6 +108,10 @@ func isPrevWordPunctAndNextWordPunct(current, next lexis.Lexeme) bool {
 
 func isPrevWordPunctAndWord(current, next lexis.Lexeme) bool {
 	return current.Kind == lexis.PWORD_PUNCT_L && next.Kind == lexis.WORD_L
+}
+
+func isPrevWordPunctAndConjuction(current, next lexis.Lexeme) bool {
+	return current.Kind == lexis.PWORD_PUNCT_L && next.Kind == lexis.CONJUCTION_L
 }
 
 func isPrevWordPunctAndArticle(current, next lexis.Lexeme) bool {

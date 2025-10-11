@@ -24,6 +24,6 @@ func (test *Test[T]) Check(success bool) {
 		for _, g := range test.Got {
 			fmt.Printf("%v\n", g)
 		}
-
+		fmt.Println()
 	}
 }
