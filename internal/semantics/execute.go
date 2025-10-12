@@ -7,18 +7,13 @@ import (
 
 func Execute(lexemes *lexis.Lexemes) {
 	for i := range lexemes.Elements {
-		if i+1 == len(lexemes.Elements) {
-			break
-		}
-
 		currentLexeme := &lexemes.Elements[i]
-		nextLexeme := &lexemes.Elements[i+1]
 		if currentLexeme.Kind == lexis.MOD_L {
 			err := applyMods(lexemes, currentLexeme, i)
 			if err != nil {
 				errors.PrintOnErr(err)
 			}
-		} else if currentLexeme.Kind == lexis.ARTICLE_L && nextLexeme.Kind == lexis.CONJUCTION_L {
+		} else if i <= len(lexemes.Elements)-1 && currentLexeme.Kind == lexis.ARTICLE_L && lexemes.Elements[i].Kind == lexis.CONJUCTION_L {
 			currentLexeme.Kind = lexis.WORD_L
 		}
 	}
@@ -38,6 +33,7 @@ func applyMods(lexemes *lexis.Lexemes, modLexeme *lexis.Lexeme, lexemeIndex int)
 
 		lexemeToModContent, err := modify(lexemeToMod.Content)
 		if err != nil {
+			*modLexeme = lexis.Lexeme{}
 			return err
 		}
 		lexemeToMod.Content = lexemeToModContent

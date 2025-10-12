@@ -248,3 +248,26 @@ func TestAndHelperWord(t *testing.T) {
 	}
 	test.Check(test.Expected[0] == test.Got[0])
 }
+
+func TestModLimitOverflow(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("ONE, ONE, THREE... (low, 9999999999999999999)")
+
+	Execute(&lxr.Lexemes)
+
+	test := tests.Test[lexis.Lexeme]{
+		T: t,
+		Expected: []lexis.Lexeme{
+			{Content: "one", Kind: lexis.WORD_L},
+			{Content: ",", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "one", Kind: lexis.WORD_L},
+			{Content: ",", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "three", Kind: lexis.WORD_L},
+			{Content: ".", Kind: lexis.PWORD_PUNCT_L},
+			{Content: ".", Kind: lexis.PWORD_PUNCT_L},
+			{Content: ".", Kind: lexis.PWORD_PUNCT_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}

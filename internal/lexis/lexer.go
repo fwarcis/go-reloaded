@@ -1,5 +1,7 @@
 package lexis
 
+import "go-reloaded/pkg/errors"
+
 type Lexer struct {
 	Lexemes Lexemes
 }
@@ -10,7 +12,9 @@ func (lxr *Lexer) Add(text string) {
 	assignModsWithoutNum(lexemes.Elements)
 	lexemes.RemoveAll(Lexeme{})
 
-	assignModsWithNum(lexemes.Elements)
+	err := assignModsWithNum(lexemes.Elements)
+	errors.PrintOnErr(err)
+
 	lexemes.RemoveAll(Lexeme{})
 
 	lxr.Lexemes.Append(lexemes.Elements...)
@@ -40,7 +44,10 @@ func assignModsWithoutNum(l []Lexeme) {
 	}
 }
 
-func assignModsWithNum(l []Lexeme) {
+func assignModsWithNum(l []Lexeme) error {
+	var mod *Modifier
+	var err error
+
 	for i := 0; len(l)-(i+_LEXEMES_FOR_MOD_WITH_NUM_PARTS) >= 0; {
 		lexeme1 := &(l)[i]
 		lexeme2 := &(l)[i+1]
@@ -50,7 +57,9 @@ func assignModsWithNum(l []Lexeme) {
 		FiveLexemesContent := lexeme1.Content + lexeme2.Content +
 			lexeme3.Content + lexeme4.Content + lexeme5.Content
 
-		if mod := modWithNum(FiveLexemesContent); mod != nil {
+		mod, err = modWithNum(FiveLexemesContent)
+
+		if mod != nil {
 			lexeme1.Content = FiveLexemesContent
 			lexeme1.Kind = MOD_L
 			lexeme1.Modifier = *mod
@@ -63,4 +72,6 @@ func assignModsWithNum(l []Lexeme) {
 			i++
 		}
 	}
+
+	return err
 }

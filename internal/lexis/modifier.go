@@ -1,6 +1,7 @@
 package lexis
 
 import (
+	"errors"
 	"strings"
 	"unicode"
 
@@ -55,11 +56,12 @@ func modWithoutNum(content string) *Modifier {
 	return mod
 }
 
-func modWithNum(content string) *Modifier {
+func modWithNum(content string) (*Modifier, error) {
 	runes := []rune(content)
 	expected := collections.NewCollection(_LPAREN_R)
 	mod := &Modifier{}
 	negative := false
+	errMessage := ""
 
 	for i, r := range content {
 		if expected.Contains(_LPAREN_R) && r == '(' {
@@ -71,26 +73,34 @@ func modWithNum(content string) *Modifier {
 			expected = collections.NewCollection(_NEG_SIGN_R, _DIGIT_R)
 		} else if expected.Contains(_NEG_SIGN_R) && r == '-' && i+1 != len(runes) {
 			negative = true
+			errMessage = modWithNumParsingErrMessage("negative value got")
 			expected = collections.NewCollection(_DIGIT_R, _RPAREN_R)
-		} else if expected.Contains(_DIGIT_R) && unicode.IsDigit(r) && i+1 != len(runes) {
+		} else if expected.Contains(_DIGIT_R) && mod.ToTurn >= TO_TURN_LIM && unicode.IsDigit(r) && i+1 != len(runes) {
+			mod.ToTurn = TO_TURN_LIM
+			errMessage = modWithNumParsingErrMessage("value out of limit")
+		} else if expected.Contains(_DIGIT_R) && mod.ToTurn != TO_TURN_LIM && unicode.IsDigit(r) && i+1 != len(runes) {
 			if negative {
 				mod.ToTurn = 0
-				continue
-			}
-
-			digit := uint(r - '0')
-			if mod.ToTurn <= TO_TURN_LIM {
+			} else {
+				digit := uint(r - '0')
 				mod.ToTurn = mod.ToTurn*10 + digit
 			}
 			expected = collections.NewCollection(_DIGIT_R, _RPAREN_R)
 		} else if expected.Contains(_DIGIT_R) && expected.Contains(_RPAREN_R) && r == ')' && isValidKind(mod.Kind) && i+1 == len(runes) {
 			expected = collections.NewCollection[string]()
 		} else {
-			return nil
+			return nil, nil
 		}
 	}
 
-	return mod
+	if errMessage != "" {
+		return mod, errors.New(errMessage)
+	}
+	return mod, nil
+}
+
+func modWithNumParsingErrMessage(s string) string {
+	return "lexis.modWithNum: parsing: " + s
 }
 
 func kind(s string) string {

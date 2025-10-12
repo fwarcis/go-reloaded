@@ -19,13 +19,13 @@ It has been 2 years
 Ready, set, GO!
 Ready, set, GO!
 
-I should stop SHOUTING(low)
+I should stop shouting
 I should stop shouting
 
-Welcome to the Brooklyn bridge(cap)
+Welcome to the Brooklyn Bridge
 Welcome to the Brooklyn Bridge
 
-This is so exciting.(up,2)
+This is SO EXCITING.
 This is SO EXCITING.
 
 I was sitting over there, and then BAMM!!
@@ -98,23 +98,23 @@ I am an optimist, but an optimist
 
 CASE TRANSFORMATIONS
 
-Good morning, mr harold wilson(cap,3)
+Good morning, Mr Harold Wilson
 Good morning, Mr Harold Wilson
 
-one Two three(up)
+one Two THREE
 one Two THREE
 
-ONE TWO three(cap,3)
+ONE TWO Three
 One Two Three
 
 Abc (l o w)
 Abc (l o w)
 
-HELLO world(cap)
+HELLO World
 HELLO World
 
-done(up,1)
-done(up,7)
+DONE
+DONE
 
 one two (cap, 2)
 One Two
@@ -133,16 +133,16 @@ ARTICLES AND TRANSFORMATIONS
 an 'amazing'
 an 'amazing'
 
-An alem(up,2)
+AN ALEM
 An ALEM
 
-an ALEM(low)
+an alem
 an alem
 
-an alem(up,2)
+AN ALEM
 AN ALEM
 
-AN ALEM(low,2)
+an alem
 an alem
 
 PUNCTUATION HANDLING
@@ -161,37 +161,37 @@ word!!!!!!!!!!!!........,,,,,,,,,??????????:::::::::;;;;;;;;;;;;;:
 
 NUMBER CONVERSIONS
 
-18284829229392927abcd17283930(hex)
+18284829229392927abcd17283930
 7839508634210545570538414416607536
 
-10(bin)
+2
 2
 
-z(hex)
+z
 z
 
-AG(hex)
+AG
 AG
 
-12(bin)
+12
 12
 
-a(hex)
+10
 10
 
-171(low)
+171
 171
 
-171(low)
+171
 171
 
-010101101001000(bin)
+11080
 11080
 
-11080(bin)
+11080
 11080
 
-293(hex)
+659
 659
 
 SINGLE QUOTE HANDLING
@@ -266,7 +266,7 @@ EDGE CASES
 word (up, 101
 word (up, 101
 
-(up)
+
 
 
 (aaaa)
@@ -278,16 +278,16 @@ hello world
 hello world
 hello world
 
-"10(bin)
+"2
 "a
 
-10.(bin)
+2.
 10.
 
-abg(hex)
+abg
 abg
 
-call a people for real(cap,2)
+call a people For Real
 call a people For Real
 
 Specific Phrases
@@ -295,11 +295,13 @@ Specific Phrases
 Hello, world! This is a TEST. 'Another line'
 Hello, world! This is a TEST. 'Another line'
 
-a aNd b(low,3)
+a aNd b
 a and b
 
-ONE, TWO, THREE...(low,9999999999999999999)
+one, two, three...
 one, two, three...
 
-ONE, TWO, THREE...(low,-9999999999999999999)
+ONE, TWO, THREE...
+ONE, TWO, THREE...
+ONE, TWO, THREE...
 ONE, TWO, THREE...
