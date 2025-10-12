@@ -231,7 +231,7 @@ func TestSample5(t *testing.T) {
 	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
-func TestAndHelperWord(t *testing.T) {
+func TestAndConjuctionWord(t *testing.T) {
 	lxr := lexis.Lexer{}
 	lxr.Add("a and b")
 

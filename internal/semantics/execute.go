@@ -13,7 +13,7 @@ func Execute(lexemes *lexis.Lexemes) {
 			if err != nil {
 				errors.PrintOnErr(err)
 			}
-		} else if i <= len(lexemes.Elements)-1 && currentLexeme.Kind == lexis.ARTICLE_L && lexemes.Elements[i].Kind == lexis.CONJUCTION_L {
+		} else if i <= len(lexemes.Elements)-1 && currentLexeme.Kind == lexis.ARTICLE_L && lexemes.Elements[i+1].Kind == lexis.CONJUCTION_L {
 			currentLexeme.Kind = lexis.WORD_L
 		}
 	}
