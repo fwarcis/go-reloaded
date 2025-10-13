@@ -43,7 +43,7 @@ func capitilize(s string) (string, error) {
 
 	runes := []rune(s)
 	first := string(runes[0])
-	return strings.ToUpper(first) + string(runes[1:]), nil
+	return strings.ToUpper(first) + strings.ToLower(string(runes[1:])), nil
 }
 
 func dec(base int) Modify {

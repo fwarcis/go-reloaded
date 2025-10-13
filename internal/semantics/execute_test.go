@@ -279,19 +279,14 @@ func TestModLimitOverflow(t *testing.T) {
 
 func TestModStack(t *testing.T) {
 	lxr := lexis.Lexer{}
-	lxr.Add("Ready (cap, -0) (up, 99) (cap, 1000)")
+	lxr.Add("ready (cap, 0) (up, 99) (cap, 1)")
 
 	Execute(&lxr.Lexemes)
 
 	test := tests.Test[lexis.Lexeme]{
 		T: t,
 		Expected: []lexis.Lexeme{
-			{Content: "READY", Kind: lexis.WORD_L},
-			{Content: "(", Kind: lexis.NWORD_PUNCT_L},
-			{Content: "Cap", Kind: lexis.WORD_L},
-			{Content: ",", Kind: lexis.PWORD_PUNCT_L},
-			{Content: "-0", Kind: lexis.WORD_L},
-			{Content: ")", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "Ready", Kind: lexis.WORD_L},
 		},
 		Got: lxr.Lexemes.Elements,
 	}

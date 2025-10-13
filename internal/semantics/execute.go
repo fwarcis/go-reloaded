@@ -11,7 +11,7 @@ func Execute(lexemes *lexis.Lexemes) {
 		if currentLexeme.Kind == lexis.MOD_L {
 			err := applyMods(lexemes, currentLexeme, i)
 			errors.PrintOnErr(err)
-		} else if i <= len(lexemes.Elements)-1 && currentLexeme.Kind == lexis.ARTICLE_L && lexemes.Elements[i+1].Kind == lexis.CONJUCTION_L {
+		} else if i <= len(lexemes.Elements)-2 && currentLexeme.Kind == lexis.ARTICLE_L && lexemes.Elements[i+1].Kind == lexis.CONJUCTION_L {
 			currentLexeme.Kind = lexis.WORD_L
 		}
 	}
@@ -34,6 +34,7 @@ func applyMods(lexemes *lexis.Lexemes, modLexeme *lexis.Lexeme, lexemeIndex int)
 			*modLexeme = lexis.Lexeme{}
 			return err
 		}
+
 		lexemeToMod.Content = lexemeToModContent
 		turned++
 	}
