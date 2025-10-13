@@ -1,11 +1,11 @@
 The code 31 failed twice before we fixed it.
 I Saw 14 Errors in the logs; they were critical!
-'The QUICK BROWN FOX' jumped over a lazy dog.
+!!?? 'The QUICK BROWN FOX.' jumped over a lazy dog.
 We had a 26 MEETING yesterday; it was productive.
 This is a 5 Test to check punctuation, spacing, and more.
 She said 'HELLO WORLD' but I replied quietly.
 The number 62 is greater than 15; isn’t it interesting? (ab 'c)
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! (spaces in I ’ ll is normal behavior)!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! (!!!!!!? spaces in "I ’ ll" after editing with the program is normal behavior)!!!!!!!!!!!!
 It’s an Honor to present these 47 results today.
 Look at this 'Amazing Story' — it’s really inspiring!
 
@@ -13,31 +13,33 @@ The 28 cat jumped over a Lazy dog.
 I found 10 Errors in the log; they need FIXING.
 'hello world' is a classic PHRASE everyone knows.
 They RECEIVED 47 GIFTS and were very happy.
-This is a AN HONEST mistake, but we’ll fix it.
+This is AN HONEST mistake, but we’ll fix it.
 The code 13 Ran Successfully despite errors.
 She said 'I Am Ready' and walked out confidently.
 A 62 value WAS RETURNED, causing some confusion.
 We waited 7 Minutes before the meeting started.
 This is An Amazing test to check multiple COMMANDS.
+It is 8: 30 AM ("8: 30" is normal behavior)
 
-READY to start the test.
+READY (CAP, -0) to start the test.
 the code 26 failed.
 It was 10 amazing.
-She said 'HELLO' before leaving.
+She said 'Hello' before leaving.
 We found A 47 treasure.
 This is a an unusual case.
 THE NUMBER 62 surprised everyone.
 I bought 13 apples.
 watch Out! It’s dangerous.
 They Whispered 'SECRET' plans.
+SHE SAID: "LET US go!?!!!?"; the end.
 
 This is amazing!
-Found 31 bugs yesterday.
-They Said 'Go NOW' immediately.
-The VALUE 14 increased sharply.
-IT’S A a complicated problem.
+Found 31 Bugs Yesterday. (UP
+They Said 'Go NOW' IMMEDIATELY. cap) (cap,)
+The VALUE 14 increased sharply. (up, 50 cap, 2)
+IT’S a complicated problem.
 Test RESULTS 42 were positive.
-I heard 'hello THERE' from afar.
+I heard 'hello There' from afar.
 RECEIVED 9 emails today.
 please Wait for instructions.
-She Whispered 'Be quiet' softly.
+..... She Whispered '' 'Be quiet' softly.

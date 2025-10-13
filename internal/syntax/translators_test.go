@@ -325,3 +325,19 @@ func TestSample14(t *testing.T) {
 	}
 	test.Check(test.Expected[0] == test.Got[0])
 }
+
+func TestModifierLikeCase(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("space in \"i(up)’ll\" after editing with the program is normal behavior")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"space in \"I ’ll\" after editing with the program is normal behavior"},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}

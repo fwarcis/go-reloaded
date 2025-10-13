@@ -485,19 +485,25 @@ func TestAndHelperWord(t *testing.T) {
 
 func TestModifierLikeCase(t *testing.T) {
 	lxr := Lexer{}
-	lxr.Add("(spaces around ’ in output - normal)")
+	lxr.Add("(spaces in \"i(up)’ m\" after editing is normal thing)")
 
 	test := tests.Test[Lexeme]{
 		T: t,
 		Expected: []Lexeme{
 			{Content: "(", Kind: NWORD_PUNCT_L},
 			{Content: "spaces", Kind: WORD_L},
-			{Content: "around", Kind: WORD_L},
-			{Content: "’", Kind: WORD_L},
 			{Content: "in", Kind: WORD_L},
-			{Content: "output", Kind: WORD_L},
-			{Content: "-", Kind: WORD_L},
+			{Content: "\"", Kind: NWORD_PUNCT_L},
+			{Content: "i", Kind: WORD_L},
+			{Content: "(up)", Kind: MOD_L, Modifier: Modifier{Kind: UP, ToTurn: 1}},
+			{Content: "’", Kind: WORD_L},
+			{Content: "m", Kind: WORD_L},
+			{Content: "\"", Kind: PWORD_PUNCT_L},
+			{Content: "after", Kind: WORD_L},
+			{Content: "editing", Kind: WORD_L},
+			{Content: "is", Kind: WORD_L},
 			{Content: "normal", Kind: WORD_L},
+			{Content: "thing", Kind: WORD_L},
 			{Content: ")", Kind: PWORD_PUNCT_L},
 		},
 		Got: lxr.Lexemes.Elements,

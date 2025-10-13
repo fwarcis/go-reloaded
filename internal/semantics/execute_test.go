@@ -313,3 +313,32 @@ func TestModStackWithSyntaxErr(t *testing.T) {
 	}
 	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
+
+func TestModifierLikeCase(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("(spaces in \"i(up)’ m\" after editing is normal thing)")
+
+	Execute(&lxr.Lexemes)
+
+	test := tests.Test[lexis.Lexeme]{
+		T: t,
+		Expected: []lexis.Lexeme{
+			{Content: "(", Kind: lexis.NWORD_PUNCT_L},
+			{Content: "spaces", Kind: lexis.WORD_L},
+			{Content: "in", Kind: lexis.WORD_L},
+			{Content: "\"", Kind: lexis.NWORD_PUNCT_L},
+			{Content: "I", Kind: lexis.WORD_L},
+			{Content: "’", Kind: lexis.WORD_L},
+			{Content: "m", Kind: lexis.WORD_L},
+			{Content: "\"", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "after", Kind: lexis.WORD_L},
+			{Content: "editing", Kind: lexis.WORD_L},
+			{Content: "is", Kind: lexis.WORD_L},
+			{Content: "normal", Kind: lexis.WORD_L},
+			{Content: "thing", Kind: lexis.WORD_L},
+			{Content: ")", Kind: lexis.PWORD_PUNCT_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
