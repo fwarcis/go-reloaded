@@ -246,7 +246,7 @@ func TestAndConjuctionWord(t *testing.T) {
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestModLimitOverflow(t *testing.T) {
@@ -258,16 +258,63 @@ func TestModLimitOverflow(t *testing.T) {
 	test := tests.Test[lexis.Lexeme]{
 		T: t,
 		Expected: []lexis.Lexeme{
-			{Content: "one", Kind: lexis.WORD_L},
+			{Content: "ONE", Kind: lexis.WORD_L},
 			{Content: ",", Kind: lexis.PWORD_PUNCT_L},
-			{Content: "one", Kind: lexis.WORD_L},
+			{Content: "ONE", Kind: lexis.WORD_L},
 			{Content: ",", Kind: lexis.PWORD_PUNCT_L},
-			{Content: "three", Kind: lexis.WORD_L},
+			{Content: "THREE", Kind: lexis.WORD_L},
 			{Content: ".", Kind: lexis.PWORD_PUNCT_L},
 			{Content: ".", Kind: lexis.PWORD_PUNCT_L},
 			{Content: ".", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "(", Kind: lexis.NWORD_PUNCT_L},
+			{Content: "low", Kind: lexis.WORD_L},
+			{Content: ",", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "9999999999999999999", Kind: lexis.WORD_L},
+			{Content: ")", Kind: lexis.PWORD_PUNCT_L},
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
+
+func TestModStack(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("Ready (cap, -0) (up, 99) (cap, 1000)")
+
+	Execute(&lxr.Lexemes)
+
+	test := tests.Test[lexis.Lexeme]{
+		T: t,
+		Expected: []lexis.Lexeme{
+			{Content: "READY", Kind: lexis.WORD_L},
+			{Content: "(", Kind: lexis.NWORD_PUNCT_L},
+			{Content: "Cap", Kind: lexis.WORD_L},
+			{Content: ",", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "-0", Kind: lexis.WORD_L},
+			{Content: ")", Kind: lexis.PWORD_PUNCT_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
+
+func TestModStackWithSyntaxErr(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("Ready (cap, -0) (low, 99) (cap, 20)")
+
+	Execute(&lxr.Lexemes)
+
+	test := tests.Test[lexis.Lexeme]{
+		T: t,
+		Expected: []lexis.Lexeme{
+			{Content: "Ready", Kind: lexis.WORD_L},
+			{Content: "(", Kind: lexis.NWORD_PUNCT_L},
+			{Content: "Cap", Kind: lexis.WORD_L},
+			{Content: ",", Kind: lexis.PWORD_PUNCT_L},
+			{Content: "-0", Kind: lexis.WORD_L},
+			{Content: ")", Kind: lexis.PWORD_PUNCT_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }

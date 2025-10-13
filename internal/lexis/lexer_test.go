@@ -307,7 +307,7 @@ func TestSample10(t *testing.T) {
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestSample11(t *testing.T) {
@@ -324,7 +324,7 @@ func TestSample11(t *testing.T) {
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestSample12(t *testing.T) {
@@ -341,7 +341,7 @@ func TestSample12(t *testing.T) {
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestSample13(t *testing.T) {
@@ -358,7 +358,7 @@ func TestSample13(t *testing.T) {
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestSample14(t *testing.T) {
@@ -375,7 +375,7 @@ func TestSample14(t *testing.T) {
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestModLimitOverflow(t *testing.T) {
@@ -393,11 +393,15 @@ func TestModLimitOverflow(t *testing.T) {
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
-			{Content: "(low, 9999999999999999999)", Kind: WORD_L, Modifier: Modifier{Kind: LOW, ToTurn: TO_TURN_LIM}},
+			{Content: "(", Kind: NWORD_PUNCT_L},
+			{Content: "low", Kind: WORD_L},
+			{Content: ",", Kind: PWORD_PUNCT_L},
+			{Content: "9999999999999999999", Kind: WORD_L},
+			{Content: ")", Kind: PWORD_PUNCT_L},
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestModNegativeNum(t *testing.T) {
@@ -415,11 +419,15 @@ func TestModNegativeNum(t *testing.T) {
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
-			{Content: "(low, -9999999999999999999)", Kind: WORD_L, Modifier: Modifier{Kind: LOW, ToTurn: 0}},
+			{Content: "(", Kind: NWORD_PUNCT_L},
+			{Content: "low", Kind: WORD_L},
+			{Content: ",", Kind: PWORD_PUNCT_L},
+			{Content: "-9999999999999999999", Kind: WORD_L},
+			{Content: ")", Kind: PWORD_PUNCT_L},
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestModZeroNums(t *testing.T) {
@@ -437,11 +445,11 @@ func TestModZeroNums(t *testing.T) {
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
 			{Content: ".", Kind: PWORD_PUNCT_L},
-			{Content: "(low, 00000)", Kind: WORD_L, Modifier: Modifier{Kind: LOW, ToTurn: 0}},
+			{Content: "(low,00000)", Kind: MOD_L, Modifier: Modifier{Kind: LOW, ToTurn: 0}},
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestHexInvalidOperand(t *testing.T) {
@@ -452,11 +460,11 @@ func TestHexInvalidOperand(t *testing.T) {
 		T: t,
 		Expected: []Lexeme{
 			{Content: "abg", Kind: WORD_L},
-			{Content: "(hex)", Kind: WORD_L, Modifier: Modifier{Kind: HEX, ToTurn: 1}},
+			{Content: "(hex)", Kind: MOD_L, Modifier: Modifier{Kind: HEX, ToTurn: 1}},
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestAndHelperWord(t *testing.T) {
@@ -472,7 +480,7 @@ func TestAndHelperWord(t *testing.T) {
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
 
 func TestModifierLikeCase(t *testing.T) {
@@ -494,5 +502,43 @@ func TestModifierLikeCase(t *testing.T) {
 		},
 		Got: lxr.Lexemes.Elements,
 	}
-	test.Check(test.Expected[0] == test.Got[0])
+	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
+
+func TestModStack(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("Ready (cap, 0) (up, 99) (cap, 1)")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "Ready", Kind: WORD_L},
+			{Content: "(cap,0)", Kind: MOD_L, Modifier: Modifier{Kind: CAP, ToTurn: 0}},
+			{Content: "(up,99)", Kind: MOD_L, Modifier: Modifier{Kind: UP, ToTurn: 99}},
+			{Content: "(cap,1)", Kind: MOD_L, Modifier: Modifier{Kind: CAP, ToTurn: 1}},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(lxr.Lexemes.Equal(test.Expected))
+}
+
+func TestModStackWithSyntaxError(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("Ready (cap, -0) (low, 99) (cap, 20)")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "Ready", Kind: WORD_L},
+			{Content: "(", Kind: NWORD_PUNCT_L},
+			{Content: "cap", Kind: WORD_L},
+			{Content: ",", Kind: PWORD_PUNCT_L},
+			{Content: "-0", Kind: WORD_L},
+			{Content: ")", Kind: PWORD_PUNCT_L},
+			{Content: "(low,99)", Kind: MOD_L, Modifier: Modifier{Kind: LOW, ToTurn: 99}},
+			{Content: "(cap,20)", Kind: MOD_L, Modifier: Modifier{Kind: CAP, ToTurn: 20}},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(lxr.Lexemes.Equal(test.Expected))
 }

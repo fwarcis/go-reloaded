@@ -20,7 +20,7 @@ A 62 value WAS RETURNED, causing some confusion.
 We waited 7 Minutes before the meeting started.
 This is An Amazing test to check multiple COMMANDS.
 
-ready (cap, -10) to start the test.
+READY to start the test.
 the code 26 failed.
 It was 10 amazing.
 She said 'HELLO' before leaving.

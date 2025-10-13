@@ -10,9 +10,7 @@ func Execute(lexemes *lexis.Lexemes) {
 		currentLexeme := &lexemes.Elements[i]
 		if currentLexeme.Kind == lexis.MOD_L {
 			err := applyMods(lexemes, currentLexeme, i)
-			if err != nil {
-				errors.PrintOnErr(err)
-			}
+			errors.PrintOnErr(err)
 		} else if i <= len(lexemes.Elements)-1 && currentLexeme.Kind == lexis.ARTICLE_L && lexemes.Elements[i+1].Kind == lexis.CONJUCTION_L {
 			currentLexeme.Kind = lexis.WORD_L
 		}

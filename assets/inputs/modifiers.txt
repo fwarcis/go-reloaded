@@ -20,7 +20,7 @@ A 3E (hex) value was returned (up, 2) , causing some confusion (low).
 We waited 111 (bin) minutes (cap) before the meeting (low, 3) started.
 This is an amazing (cap, 2) test (low) to check multiple commands (up).
 
-Ready (up) (low, 20) (cap, -10) to start the test.
+Ready (cap, -0) (up, 99) (cap, 1)  to start the test.
 The code 1A (hex) (up) (low, 3) failed.
 It was 1010 (bin) (cap) (low, 2) (up) amazing.
 She said ' Hello ' (low, 2) (up) (cap) before leaving.
