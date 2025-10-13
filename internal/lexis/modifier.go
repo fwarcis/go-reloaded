@@ -53,6 +53,10 @@ func modWithoutNum(content string) *Modifier {
 		}
 	}
 
+	if expected.Len() != 0 {
+		return nil
+	}
+
 	return mod
 }
 
@@ -94,7 +98,9 @@ func modWithNum(content string) (*Modifier, error) {
 	}
 
 	if errMessage != "" {
-		return mod, errors.New(errMessage)
+		return nil, errors.New(errMessage)
+	} else if expected.Len() != 0 {
+		return nil, nil
 	}
 	return mod, nil
 }

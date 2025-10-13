@@ -474,3 +474,25 @@ func TestAndHelperWord(t *testing.T) {
 	}
 	test.Check(test.Expected[0] == test.Got[0])
 }
+
+func TestModifierLikeCase(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("(spaces around ’ in output - normal)")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "(", Kind: NWORD_PUNCT_L},
+			{Content: "spaces", Kind: WORD_L},
+			{Content: "around", Kind: WORD_L},
+			{Content: "’", Kind: WORD_L},
+			{Content: "in", Kind: WORD_L},
+			{Content: "output", Kind: WORD_L},
+			{Content: "-", Kind: WORD_L},
+			{Content: "normal", Kind: WORD_L},
+			{Content: ")", Kind: PWORD_PUNCT_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}

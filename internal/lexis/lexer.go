@@ -1,6 +1,10 @@
 package lexis
 
-import "go-reloaded/pkg/errors"
+import (
+	"fmt"
+
+	"go-reloaded/pkg/errors"
+)
 
 type Lexer struct {
 	Lexemes Lexemes
@@ -58,6 +62,9 @@ func assignModsWithNum(l []Lexeme) error {
 			lexeme3.Content + lexeme4.Content + lexeme5.Content
 
 		mod, err = modWithNum(FiveLexemesContent)
+		if err != nil {
+			fmt.Println(&err)
+		}
 
 		if mod != nil {
 			lexeme1.Content = FiveLexemesContent

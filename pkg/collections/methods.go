@@ -2,6 +2,10 @@ package collections
 
 import "slices"
 
+func (coll *Collection[T]) Len() int {
+	return len(coll.Elements)
+}
+
 func (coll *Collection[T]) Contains(vs ...T) bool {
 	for _, el := range vs {
 		if slices.Contains(coll.Elements, el) {

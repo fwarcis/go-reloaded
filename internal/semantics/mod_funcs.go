@@ -24,7 +24,8 @@ func choose(kind string) Modify {
 		return dec(16)
 	}
 
-	panic(fmt.Sprintf("Unknown kind %s", kind))
+	return nil
+	// panic(fmt.Sprintf("Unknown kind %s", kind))
 }
 
 func toUpper(s string) (string, error) {

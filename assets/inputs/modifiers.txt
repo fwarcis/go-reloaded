@@ -1,0 +1,43 @@
+The code 1F (hex) failed (up) twice (low, 2) before we fixed it.
+I saw 1110 (bin) errors (cap, 3) in the logs ; they were critical!
+' The quick brown fox ' (up, 3) jumped over a lazy dog.
+We had a 1A (hex) meeting (up, 2) yesterday ; it was productive.
+This is a 101 (bin) test (cap) to check punctuation , spacing , and more.
+She said ' Hello World ' (up, 2) but I replied QUIETLY (low).
+The number 3E (hex) is greater than 1111 (bin) ; isn’t it interesting? (ab'c )
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!(spaces in I ’ ll is normal behavior)!!!!!!!!!!!!
+It’s a honor (cap) to present these 2F (hex) results (low, 2) today.
+Look at this ' Amazing Story ' (cap, 2) — it’s really inspiring!
+
+The 1C (hex) cat (up) jumped (low, 2) over a lazy (cap) dog.
+I found 1010 (bin) errors (cap, 2) in the log ; they need fixing (up).
+' Hello World ' (low, 2) is a classic phrase (up) everyone knows.
+They received 2F (hex) gifts (up, 3) and were very happy (low).
+This is a a (cap) honest (up, 2) mistake (low) , but we’ll fix it.
+The code 1101 (bin) ran successfully (cap, 2) despite errors (low).
+She said ' I am ready ' (cap, 3) and walked out (low, 2) confidently.
+A 3E (hex) value was returned (up, 2) , causing some confusion (low).
+We waited 111 (bin) minutes (cap) before the meeting (low, 3) started.
+This is an amazing (cap, 2) test (low) to check multiple commands (up).
+
+Ready (up) (low, 20) (cap, -10) to start the test.
+The code 1A (hex) (up) (low, 3) failed.
+It was 1010 (bin) (cap) (low, 2) (up) amazing.
+She said ' Hello ' (low, 2) (up) (cap) before leaving.
+We found a 2F (hex) (up, 2) (low) (cap) treasure.
+This is a a (cap) (up) (low, 2) unusual case.
+The number 3E (hex) (low) (cap) (up, 3) surprised everyone.
+I bought 1101 (bin) (cap) (low) (up) apples.
+Watch out! (up) (low, 3) (cap) It’s dangerous.
+They whispered ' secret ' (cap, 3) (low) (up) plans.
+
+This (up) (low, 2) (cap) is amazing!
+Found 1F (hex) (low) (cap, 2) (up) bugs yesterday.
+They said ' Go now ' (cap, 3) (low) (up) immediately.
+The value 1110 (bin) (up, 2) (low) (cap) increased sharply.
+It’s a a (cap) (up, 3) (low) complicated problem.
+Test results 2A (hex) (low) (up, 2) (cap) were positive.
+I heard ' Hello there ' (low, 3) (up) (cap) from afar.
+Received 1001 (bin) (cap) (low) (up, 2) emails today.
+Please wait (up) (low, 4) (cap) for instructions.
+She whispered ' be quiet ' (cap, 3) (up) (low) softly.
