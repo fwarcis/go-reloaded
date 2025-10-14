@@ -548,3 +548,44 @@ func TestModStackWithSyntaxError(t *testing.T) {
 	}
 	test.Check(lxr.Lexemes.Equal(test.Expected))
 }
+
+func TestQuotes(t *testing.T) {
+	lxr := Lexer{}
+	lxr.Add("She said:\"Instructions just says:'a...AA  A A A   A    !!   ?!'...\".")
+
+	test := tests.Test[Lexeme]{
+		T: t,
+		Expected: []Lexeme{
+			{Content: "She", Kind: WORD_L},
+			{Content: "said", Kind: WORD_L},
+			{Content: ":", Kind: PWORD_PUNCT_L},
+			{Content: "\"", Kind: NWORD_PUNCT_L},
+			{Content: "Instructions", Kind: WORD_L},
+			{Content: "just", Kind: WORD_L},
+			{Content: "says", Kind: WORD_L},
+			{Content: ":", Kind: PWORD_PUNCT_L},
+			{Content: "'", Kind: NWORD_PUNCT_L},
+			{Content: "a", Kind: ARTICLE_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: "AA", Kind: WORD_L},
+			{Content: "A", Kind: ARTICLE_L},
+			{Content: "A", Kind: ARTICLE_L},
+			{Content: "A", Kind: ARTICLE_L},
+			{Content: "A", Kind: ARTICLE_L},
+			{Content: "!", Kind: PWORD_PUNCT_L},
+			{Content: "!", Kind: PWORD_PUNCT_L},
+			{Content: "?", Kind: PWORD_PUNCT_L},
+			{Content: "!", Kind: PWORD_PUNCT_L},
+			{Content: "'", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+			{Content: "\"", Kind: PWORD_PUNCT_L},
+			{Content: ".", Kind: PWORD_PUNCT_L},
+		},
+		Got: lxr.Lexemes.Elements,
+	}
+	test.Check(lxr.Lexemes.Equal(test.Expected))
+}

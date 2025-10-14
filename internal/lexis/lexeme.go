@@ -32,19 +32,20 @@ func separateByStopRune(text string) Lexemes {
 		}
 
 		if isStopRune(r) && r != ' ' {
-			if isPrevWordPunctNotQuotation(r) ||
-				isClosingQuotationMark(r, single_quote_puncts) ||
-				isClosingQuotationMark(r, double_quote_puncts) {
-				lexemes.Append(Lexeme{Content: string(r), Kind: PWORD_PUNCT_L})
-			} else if isNextWordPunctNotQuotation(r) ||
-				isOpeningQuotationMark(r, single_quote_puncts) ||
-				isOpeningQuotationMark(r, double_quote_puncts) {
+			if isNextWordPunctNotQuotation(r) ||
+				r == '\'' && isOpeningQuotationMark(r, single_quote_puncts) ||
+				r == '"' && isOpeningQuotationMark(r, double_quote_puncts) {
 				lexemes.Append(Lexeme{Content: string(r), Kind: NWORD_PUNCT_L})
+			} else if isPrevWordPunctNotQuotation(r) ||
+				r == '\'' && isClosingQuotationMark(r, single_quote_puncts) ||
+				r == '"' && isClosingQuotationMark(r, double_quote_puncts) {
+				lexemes.Append(Lexeme{Content: string(r), Kind: PWORD_PUNCT_L})
 			}
 
-			if r == '\'' {
+			switch r {
+			case '\'':
 				single_quote_puncts++
-			} else if r == '"' {
+			case '"':
 				double_quote_puncts++
 			}
 		}

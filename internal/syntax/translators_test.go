@@ -341,3 +341,19 @@ func TestModifierLikeCase(t *testing.T) {
 	}
 	test.Check(test.Expected[0] == test.Got[0])
 }
+
+func TestQuotes(t *testing.T) {
+	lxr := lexis.Lexer{}
+	lxr.Add("She said:\"Instructions just says:'an... AA  A A A   A    !!   ?!'     ...\".")
+
+	semantics.Execute(&lxr.Lexemes)
+	CorrectArticles(&lxr.Lexemes)
+	text := ToText(lxr.Lexemes)
+
+	test := tests.Test[string]{
+		T:        t,
+		Expected: []string{"She said: \"Instructions just says: 'an... AA A A A A!!?!'...\"."},
+		Got:      []string{text},
+	}
+	test.Check(test.Expected[0] == test.Got[0])
+}

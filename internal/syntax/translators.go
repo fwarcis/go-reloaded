@@ -60,11 +60,11 @@ func spaceNeeded(current, next lexis.Lexeme) bool {
 	return isWordsAndArticlesVariations(current, next) ||
 		isWordAndConjuctionVariations(current, next) ||
 		isArticleAndConjuctionVariations(current, next) ||
-		isPrevWordPunctAndArticle(current, next) ||
 		isPrevWordPunctAndWord(current, next) ||
+		isPrevWordPunctAndArticle(current, next) ||
 		isPrevWordPunctAndConjuction(current, next) ||
-		isArticleAndNextWordPunct(current, next) ||
 		isPrevWordPunctAndNextWordPunct(current, next) ||
+		isArticleAndNextWordPunct(current, next) ||
 		isWordAndNextWordPunct(current, next) ||
 		isConjuctions(current, next) ||
 		isArticles(current, next) ||
