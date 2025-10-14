@@ -1,6 +1,6 @@
 ## Overview
 
-A simple text completion/editing/auto-correction tool.
+A simple text completion/editing/auto-correction tool, designed for handling English sentences and phrases.
 
 All the available use cases with inputs and their correct outputs are in `assets/`.
 The assets files also used for testing the program. Another tests are in `internal/`.
