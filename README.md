@@ -2,8 +2,8 @@
 
 A simple text completion/editing/auto-correction tool, designed for handling English <u>sentences and phrases</u>.
 
-- All the available use cases with inputs and their correct outputs are in `assets/`
-- The assets files also used for testing the program. Another tests are in `internal/`
+- All the <u>properly handling</u> use cases with inputs and their correct outputs are in `assets/`
+- The files in `assets/` also used for testing the program. Another, more "atomic" tests are in `internal/`
 
 If parsing or file handling fails, you see print with error message.
 
