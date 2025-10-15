@@ -10,7 +10,9 @@ The number 62 is greater than 15; isn’t it interesting? (ab 'c)
 It’s an Honor to present these 47 results today.
 Look at this 'Amazing Story' — it’s really inspiring!
 
-Spaces after modifiers is NORMAL THING.
+..
+
+Spaces after modifiers between words is NORMAL THING.
 The 28 cat jumped over a Lazy dog.
 I found 10 Errors in the log; they need FIXING.
 'hello world' is a classic PHRASE everyone knows.

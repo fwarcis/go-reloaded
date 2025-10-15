@@ -10,6 +10,8 @@ The     number  3E (hex) is       greater than 1111 (bin) ; isn’t it interesti
     It’s a honor (cap) to present these 2F (hex) results (low, 2) today.
 Look at this ' Amazing      Story '   (cap, 2) — it’s really inspiring!
 
+.(up).
+
 spaces(cap)AFTER(up)modifiers(low,2) between words is normal thing(up,2).
 The 1C (hex) cat (up) jumped (low, 2) over a lazy (cap) dog.
 I found 1010 (bin) errors (cap, 2) in the log ; they need fixing (up).

@@ -57,18 +57,26 @@ func ToText(lexemes lexis.Lexemes) string {
 }
 
 func spaceNeeded(current, next lexis.Lexeme) bool {
-	return isWordsAndArticlesVariations(current, next) ||
+	return isWordAndArticleVariations(current, next) ||
 		isWordAndConjuctionVariations(current, next) ||
 		isArticleAndConjuctionVariations(current, next) ||
+
+		isWords(current, next) ||
+		isArticles(current, next) ||
+		isConjuctions(current, next) ||
+
 		isPrevWordPunctAndWord(current, next) ||
 		isPrevWordPunctAndArticle(current, next) ||
 		isPrevWordPunctAndConjuction(current, next) ||
 		isPrevWordPunctAndNextWordPunct(current, next) ||
-		isArticleAndNextWordPunct(current, next) ||
+
 		isWordAndNextWordPunct(current, next) ||
-		isConjuctions(current, next) ||
-		isArticles(current, next) ||
-		isWords(current, next)
+		isArticleAndNextWordPunct(current, next) ||
+		isConjuctionAndNextWordPunct(current, next)
+}
+
+func isConjuctionAndNextWordPunct(current, next lexis.Lexeme) bool {
+	return current.Kind == lexis.CONJUCTION_L && next.Kind == lexis.NWORD_PUNCT_L
 }
 
 func isWordAndConjuctionVariations(current, next lexis.Lexeme) bool {
@@ -85,7 +93,7 @@ func isArticles(current, next lexis.Lexeme) bool {
 }
 
 func isWords(current, next lexis.Lexeme) bool {
-	return current.Kind == lexis.WORD_L && next.Kind == lexis.ARTICLE_L
+	return current.Kind == lexis.WORD_L && next.Kind == lexis.WORD_L
 }
 
 func isArticleAndConjuctionVariations(current, next lexis.Lexeme) bool {
@@ -93,8 +101,8 @@ func isArticleAndConjuctionVariations(current, next lexis.Lexeme) bool {
 		current.Kind == lexis.CONJUCTION_L && next.Kind == lexis.ARTICLE_L
 }
 
-func isWordsAndArticlesVariations(current, next lexis.Lexeme) bool {
-	return current.Kind == lexis.WORD_L && next.Kind == lexis.WORD_L ||
+func isWordAndArticleVariations(current, next lexis.Lexeme) bool {
+	return current.Kind == lexis.WORD_L && next.Kind == lexis.ARTICLE_L ||
 		current.Kind == lexis.ARTICLE_L && next.Kind == lexis.WORD_L
 }
 

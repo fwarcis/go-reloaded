@@ -9,6 +9,17 @@ aN
 a The
 a , Apple, A; ;. APple,  . A!; APPLE, aN apple
 
+Correcting `a`:
+- a apple -> an apples
+- A apple -> An apples
+- A APPLES -> AN APPLES
+Correcting `an`:
+- an carrot -> a carrot
+- An carrot -> A carrot
+- AN CARROT -> A CARROT
+- aN CARROT -> a CARROT
+- An CARROT -> A CARROT
+
 a banana, a dog, an eagle, the house.
 The Apple was on a table near an orange.
 A.... An? The! a, an; the: a...

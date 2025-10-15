@@ -1,15 +1,48 @@
 ## Overview
+A **primitive** text editing tool, designed for handling English text according to some rules related to spaces, articles and modifiers. Modifiers are a special word editing commands that follow one of this templates: `(<CMD_NAME>)` or `(<CMD_NAME>, <WORDS_TO_EDIT>)`.
 
-A simple text completion/editing/auto-correction tool, designed for handling English <u>sentences and phrases</u>.
+Unit of text for editing called a `lexeme`. This termin may help with understanding the code or the rules.
 
-- All the <u>properly handling</u> use cases with inputs and their correct outputs are in `assets/`
+- All the properly handling examples with inputs and their correct outputs are in `assets/`
 - The files in `assets/` also used for testing the program. Another, more "atomic" tests are in `internal/`
 
-If parsing or file handling fails, you see print with error message.
+If parsing or file handling fails, you see print with an error message.
+
+
+## Rules
+There are properly handleable lexemes by groups (anothers will not follow the rules):
+- *Word like lexemes* are words selfs, articles and conjuctions. Conjuctions are `or` and `and`
+- *Punctuations close to previous word* are `.`, `,`, `!`, `?`, `:`, `;`, `)`, `'` and `"`
+- *Punctuations close to next word* are `(`, `'` and `"`
+- *Modifiers* handles *Word like lexemes*
+
+### Spaces
+A lexeme have only 1 space before or/and after another one at most
+Space will be passed between:
+1. *Word like lexemes*
+2. *Punctuation close to previous word* and *Word like lexemes*
+3. *Punctuation close to previous word* and *Punctuation close to next word*
+
+## Articles
+Correcting are made for *Word like lexemes*.
+
+Correcting `a`:
+- a apple -> an apples
+- A apple -> An apples
+- A APPLES -> AN APPLES
+Correcting `an`:
+- an carrot -> a carrot
+- An carrot -> A carrot
+- AN CARROT -> A CARROT
+- aN CARROT -> a CARROT
+- An CARROT -> A CARROT
+
+## Modifiers
+There is 
+You can see examples in `assets/inputs/modifications.txt`.
 
 
 ## How to use
-
 Go to the `cmd/go-reloaded`:
 ```sh
 cd cmd/go-reloaded
@@ -22,7 +55,6 @@ go run . <input_filepath> <output_filepath>
 
 
 ## Testing
-
 Follow the commands being in root directory.
 
 Basic tests:

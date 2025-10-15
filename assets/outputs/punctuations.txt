@@ -28,6 +28,7 @@ we 'll i' m
 "awesome"
 "I am an optimist," he said.
 "Make THIS uppercase."
+and "and" or "or"
 
 
 Are you sure, that everything will be fine? I hope so!

@@ -28,6 +28,7 @@ we ' ll i ' m
 " awesome "
 "I am a optimist, " he said.
 "  Make this (up) uppercase.  "
+and "and" or "or"
 
 
 Are you sure,that everything will be fine?I hope so!
