@@ -1,3 +1,4 @@
+I 'm a teacher (space after "I" is normal)
 The code 31 failed twice before we fixed it.
 I Saw 14 Errors in the logs; they were critical!
 !!?? 'The QUICK BROWN FOX.' jumped over a lazy dog.
@@ -9,6 +10,7 @@ The number 62 is greater than 15; isn’t it interesting? (ab 'c)
 It’s an Honor to present these 47 results today.
 Look at this 'Amazing Story' — it’s really inspiring!
 
+Spaces after modifiers is NORMAL THING.
 The 28 cat jumped over a Lazy dog.
 I found 10 Errors in the log; they need FIXING.
 'hello world' is a classic PHRASE everyone knows.
