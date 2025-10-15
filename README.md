@@ -16,7 +16,7 @@ There are properly handleable lexemes by groups (anothers will not follow the ru
 - *Word like lexemes* are words, articles and conjuctions.
     - Word is any unit that doesn't map with other groups of lexemes.
         For examples: "a[]", "#", "%", "-", ""
-        Use ``` or `’` in contractions like "I'm", "You're" etc.
+        Use ` or `’` in contractions like "I'm", "You're" etc.
     - Conjuctions are `or` and `and`
 - *Punctuations close to previous word* are `.`, `,`, `!`, `?`, `:`, `;`, `)`, `'` and `"`
 - *Punctuations close to next word* are `(`, `'` and `"`
