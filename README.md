@@ -1,5 +1,7 @@
 ## Overview
-A **primitive** text editing tool, designed for handling English text according to some rules related to spaces, articles and modifiers. Modifiers are a special word editing commands that follow one of this templates: `(<CMD_NAME>)` or `(<CMD_NAME>, <WORDS_TO_EDIT>)`.
+A **primitive** text editing tool, designed for handling English text according to some rules related to spaces, articles and modifiers. Modifiers are a special word editing commands that follow one of this templates:
+- `(<CMD_NAME>)`
+- `(<CMD_NAME>, <WORDS_TO_EDIT>)` (spaces does not affect)
 
 Unit of text for editing called a `lexeme`. This termin may help with understanding the code or the rules.
 
@@ -24,7 +26,7 @@ Space will be passed between:
 3. *Punctuation close to previous word* and *Punctuation close to next word*
 
 ## Articles
-Correcting are made for *Word like lexemes*.
+Correcting are made for *Word like lexemes*. It will correct next *word like lexemes*, ignoring any other lexemes.
 
 Correcting `a`:
 - a apple -> an apples
@@ -37,9 +39,12 @@ Correcting `an`:
 - aN CARROT -> a CARROT
 - An CARROT -> A CARROT
 
+Other examples is in `assets/inputs/articles.txt`.
+
 ## Modifiers
-There is 
-You can see examples in `assets/inputs/modifications.txt`.
+Available commands: hex, bin, up, low, cap. Registry does not affect.
+
+You can see examples is in `assets/inputs/modifications.txt`.
 
 
 ## How to use
