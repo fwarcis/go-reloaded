@@ -15,8 +15,8 @@ If parsing or file handling fails, you see print with an error message.
 There are properly handleable lexemes by groups (anothers will not follow the rules):
 - *Word like lexemes* are words, articles and conjuctions.
     - Word is any unit that doesn't map with other groups of lexemes.
-        For examples: "a[]", "#", "%", "-", ""
-        Use ` or `’` in contractions like "I'm", "You're" etc.
+        - For examples: "a[", "#", "%", "-", "+abc", "[hello]"
+        - Use backtick symbol or `’` in contractions like "I'm", "You're" etc.
     - Conjuctions are `or` and `and`
 - *Punctuations close to previous word* are `.`, `,`, `!`, `?`, `:`, `;`, `)`, `'` and `"`
 - *Punctuations close to next word* are `(`, `'` and `"`
@@ -26,11 +26,11 @@ There are properly handleable lexemes by groups (anothers will not follow the ru
 A lexeme have only 1 space before or/and after another one at most
 Space will be passed between:
 1. *Word like lexemes*
-2. *Punctuation close to previous word* and *Word like lexemes*
+2. *Punctuation close to previous word* and *Word like lexeme*
 3. *Punctuation close to previous word* and *Punctuation close to next word*
 
 ## Articles
-Correcting are made for *Word like lexemes*. It will correct next *word like lexemes*, ignoring any other lexemes.
+Correcting are made for next *Word like lexeme*, ignoring any other lexemes.
 
 Correcting `a`:
 - a apple -> an apples
