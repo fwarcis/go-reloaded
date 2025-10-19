@@ -29,7 +29,7 @@ Space will be passed between:
 2. *Punctuation close to previous word* and *Word like lexeme*
 3. *Punctuation close to previous word* and *Punctuation close to next word*
 
-## Articles
+### Articles
 Correcting are made for next *Word like lexeme*, ignoring any other lexemes.
 
 Correcting `a`:
@@ -45,7 +45,7 @@ Correcting `an`:
 
 Other examples is in `assets/inputs/articles.txt`.
 
-## Modifiers
+### Modifiers
 Available commands: hex, bin, up, low, cap. Registry does not affect.
 
 You can see examples is in `assets/inputs/modifications.txt`.
